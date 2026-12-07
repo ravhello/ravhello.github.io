@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sports betting arbitrage | Riccardo Ravello</title>
-  <meta name="description" content="An animated reconstruction of a five-person project. See how two prices for the same match briefly let a team cover both outcomes.">
+  <meta name="description" content="Follow an animated reconstruction of a sports arbitrage project, from identifying different odds to comparing the two possible payouts.">
   <link rel="canonical" href="https://ravhello.github.io/sports-arbitrage/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sports betting arbitrage · Interactive explainer">
@@ -16,7 +16,8 @@
   <meta property="og:image:alt" content="Sports betting arbitrage. Two prices for one match and both outcomes covered.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./demo.css">
-  <script src="./demo.js" defer></script>
+  <link rel="stylesheet" href="./story.css">
+  <script src="./story.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -30,122 +31,220 @@
     <section class="hero" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Sports betting arbitrage</h1>
-        <p class="hero-copy">When two sites price the same match differently, a team can briefly cover both outcomes at a profit. Watch what happens before the prices move.</p>
+        <p class="hero-copy">Follow one tennis match to see how the team used different odds on two betting sites to cover both possible winners.</p>
       </div>
       <div class="hero-person">
-        <img class="person-avatar" src="./media/riccardo.webp" alt="" width="68" height="68">
+        <img class="person-avatar" src="./media/riccardo-cutout.png" alt="" width="68" height="68">
         <div><strong>Riccardo Ravello</strong><small>Founder and team lead</small></div>
       </div>
     </section>
 
-    <section class="arb-board" data-arb-demo aria-label="Sports betting arbitrage demonstration">
-      <div class="board-header">
-        <p class="board-caption">One tennis match <span>·</span> 100 simulated units</p>
+    <section class="story-board" data-arb-story aria-label="Sports betting arbitrage demonstration">
+      <header class="story-toolbar">
+        <p class="board-caption">Simulated match <span>·</span> One winner</p>
         <div class="board-controls" data-arb-controls hidden>
-          <button type="button" data-arb-prev aria-label="Previous step">←</button>
+          <button type="button" data-arb-prev aria-label="Previous chapter">←</button>
           <button type="button" data-arb-play><span data-arb-play-text>Play demo</span></button>
-          <button type="button" data-arb-next aria-label="Next step">→</button>
+          <button type="button" data-arb-next aria-label="Next chapter">→</button>
           <progress data-arb-progress max="1" value="0" aria-label="Demo progress"></progress>
         </div>
-      </div>
-      <nav class="stepper" data-arb-controls hidden aria-label="Demo steps">
-        <button type="button" data-arb-step="0">Spot the gap</button>
-        <button type="button" data-arb-step="1">Cover both</button>
-        <button type="button" data-arb-step="2">Prices change</button>
-        <button type="button" data-arb-step="3">See the result</button>
+      </header>
+      <nav class="story-chapters stepper" data-arb-controls hidden aria-label="Demo chapters">
+        <button type="button" data-arb-beat="0">The match</button>
+        <button type="button" data-arb-beat="1">The gap</button>
+        <button type="button" data-arb-beat="2">Both bets</button>
+        <button type="button" data-arb-beat="3">Odds change</button>
+        <button type="button" data-arb-beat="4">Payout</button>
       </nav>
 
-      <section class="scene" data-arb-scene="0">
-        <header class="scene-heading">
-          <h2>Same match. Two different prices.</h2>
-          <p>Site A offers the best price on Blue. Site B offers the best price on Orange.</p>
-        </header>
-        <div class="market-grid">
-          <div class="lane-card lane-a">
-            <div class="lane-top"><strong>Site A</strong><span>Decimal odds</span></div>
-            <div class="quote-row quote-row--selected"><span>Blue wins</span><strong>2.10</strong></div>
-            <div class="quote-row"><span>Orange wins</span><strong>1.78</strong></div>
-          </div>
-          <div class="lane-card lane-b">
-            <div class="lane-top"><strong>Site B</strong><span>Decimal odds</span></div>
-            <div class="quote-row"><span>Blue wins</span><strong>1.77</strong></div>
-            <div class="quote-row quote-row--selected"><span>Orange wins</span><strong>2.10</strong></div>
+      <div class="story-narration">
+        <div class="story-beat" data-arb-reveal="0:0">
+          <div class="reveal-content">
+            <h2>One match, two possible winners</h2>
+            <p>A bet on Blue pays only if Blue wins. A bet on Orange pays only if Orange wins.</p>
           </div>
         </div>
-        <p class="scene-outcome">The match has two possible winners. Each selected price pays 2.10 units back per unit staked if that player wins.</p>
-      </section>
+        <div class="story-beat" data-arb-reveal="1:1">
+          <div class="reveal-content">
+            <h2>Each site gives a better price on a different player</h2>
+            <p>Site A offers the higher payout on Blue. Site B offers the higher payout on Orange. Both of those odds are 2.10.</p>
+          </div>
+        </div>
+        <div class="story-beat" data-arb-reveal="2:2">
+          <div class="reveal-content">
+            <h2>100 units, split across two bets</h2>
+            <p>Riccardo coordinates the split. Five teammates contribute from their available balances until both sides have 50 units.</p>
+          </div>
+        </div>
+        <div class="story-beat" data-arb-reveal="3:3">
+          <div class="reveal-content">
+            <h2>The odds drop after both bets go through</h2>
+            <p>Site B changes the odds on Orange from 2.10 to 1.90. The two bets already accepted keep their original odds.</p>
+          </div>
+        </div>
+        <div class="story-beat" data-arb-reveal="4:4">
+          <div class="reveal-content">
+            <h2>Only the winning bet pays</h2>
+            <p>One bet wins and returns 50 × 2.10 = 105 units. The other returns zero. <span data-arb-controls hidden>Try either winner and watch the same result.</span></p>
+          </div>
+        </div>
+      </div>
 
-      <section class="scene" data-arb-scene="1">
-        <header class="scene-heading">
-          <h2>The team covers both outcomes.</h2>
-          <p>Riccardo confirms the split. Four teammates each place 25 units from their available balance.</p>
-        </header>
-        <div class="team-lead">
-          <img class="person-avatar" src="./media/riccardo.webp" alt="" width="42" height="42">
-          <div><strong>Riccardo Ravello</strong><small>Checks and approves both sides</small></div><span class="team-approval">Split confirmed</span>
-        </div>
-        <div class="team-grid">
-          <div class="team-lane lane-a">
-            <div class="crew">
-              <div class="person"><img class="person-avatar" src="./media/christian.webp" alt="" width="48" height="48"><strong>Christian Raimondi</strong></div>
-              <div class="person"><img class="person-avatar" src="./media/paolo.webp" alt="" width="48" height="48"><strong>Paolo Rinaldi</strong></div>
+      <div class="court-intro" data-arb-reveal="0:0">
+        <div class="reveal-content">
+          <div class="court-visual" data-arb-autoplay aria-label="Fictional tennis match between Blue and Orange">
+            <div class="court-net" aria-hidden="true"></div>
+            <div class="player-chip lane-a">
+              <span aria-hidden="true"></span><strong>Blue</strong><span>Can win the match</span>
             </div>
-            <div class="stake-route" aria-hidden="true"><span class="stake-token">25</span><span class="stake-token">25</span></div>
-            <div class="stake-target"><strong>Blue wins · Site A</strong><span>50 units at 2.10</span></div>
-          </div>
-          <div class="team-lane lane-b">
-            <div class="crew">
-              <div class="person"><img class="person-avatar" src="./media/edoardo.webp" alt="" width="48" height="48"><strong>Edoardo Carnevale</strong></div>
-              <div class="person"><img class="person-avatar" src="./media/marco.webp" alt="" width="48" height="48"><strong>Marco Piacentini</strong></div>
+            <div class="player-chip lane-b">
+              <span aria-hidden="true"></span><strong>Orange</strong><span>Can win the match</span>
             </div>
-            <div class="stake-route" aria-hidden="true"><span class="stake-token">25</span><span class="stake-token">25</span></div>
-            <div class="stake-target"><strong>Orange wins · Site B</strong><span>50 units at 2.10</span></div>
           </div>
         </div>
-        <p class="scene-outcome">Both sides are accepted at the displayed prices. The team has committed 100 units in total.</p>
-      </section>
+      </div>
 
-      <section class="scene" data-arb-scene="2">
-        <header class="scene-heading">
-          <h2>A price drops. The window closes.</h2>
-          <p>Site B lowers its price on Orange. At the new prices, the chance to cover both outcomes at a profit is gone.</p>
-        </header>
-        <div class="window-card lane-b">
-          <div class="lane-top"><strong>Orange wins · Site B</strong><span class="window-lapse">Price update</span></div>
-          <div class="shift-values">
-            <div class="shift-from"><span>Before</span><strong>2.10</strong></div>
-            <span class="shift-arrow" aria-hidden="true">→</span>
-            <div class="shift-to"><span>After</span><strong>1.90</strong></div>
+      <div class="shared-stage" data-arb-reveal="1:4">
+        <div class="reveal-content story-stage">
+          <div class="arena-header">
+            <div class="arena-match"><strong>Blue vs. Orange</strong><span>Same match</span></div>
+            <div class="crew-lead-reveal" data-arb-crew data-arb-reveal="2:2">
+              <div class="reveal-content">
+                <figure class="crew-lead">
+                  <img class="cutout" src="./media/riccardo-cutout.png" alt="" width="112" height="112">
+                  <figcaption><strong>Riccardo Ravello</strong><small>Matches the two bets</small></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="market-grid">
+            <div class="persistent-lane lane-card lane-a">
+              <div class="lane-top"><strong>Site A</strong><span>Blue</span></div>
+              <div class="quote-panel" data-arb-reveal="1:3">
+                <div class="reveal-content">
+                  <div class="quote-row quote-row--selected"><span>Blue wins</span><strong>2.10</strong></div>
+                  <div class="other-quote" data-arb-reveal="1:1"><div class="reveal-content quote-row"><span>Orange wins</span><strong>1.78</strong></div></div>
+                </div>
+              </div>
+              <div class="crew-area" data-arb-crew data-arb-reveal="2:2">
+                <div class="reveal-content">
+                  <div class="crew-cards">
+                    <div class="crew-person">
+                      <img class="cutout" src="./media/christian-cutout.png" alt="" width="112" height="112">
+                      <strong>Christian <span class="crew-surname">Raimondi</span></strong><span class="crew-chip" data-arb-stake="25" data-arb-side="blue">25<span class="crew-unit"> units</span></span>
+                    </div>
+                    <div class="crew-person">
+                      <img class="cutout" src="./media/paolo-cutout.png" alt="" width="112" height="112">
+                      <strong>Paolo <span class="crew-surname">Rinaldi</span></strong><span class="crew-chip" data-arb-stake="25" data-arb-side="blue">25<span class="crew-unit"> units</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-line" data-arb-reveal="2:4">
+                <div class="reveal-content">
+                  <span class="ticket-pending">Allocating <strong><span data-arb-total="blue">0</span> / 50</strong> units</span>
+                  <span class="ticket-accepted"><strong>Accepted</strong> · 50 units at 2.10</span>
+                </div>
+              </div>
+              <div class="payout-line" data-arb-reveal="4:4">
+                <div class="reveal-content">
+                  <span class="payout-if">If Blue wins</span>
+                  <span class="payout-winner">Winning ticket</span>
+                  <span class="payout-loser">Losing ticket</span>
+                  <strong class="payout-win">105 units</strong>
+                  <strong class="payout-loss">0 units</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="persistent-lane lane-card lane-b">
+              <div class="lane-top"><strong>Site B</strong><span>Orange</span></div>
+              <div class="quote-panel" data-arb-reveal="1:3">
+                <div class="reveal-content">
+                  <div class="quote-row quote-row--selected">
+                    <span>Orange wins</span><strong class="live-odds"><span class="odds-before">2.10</span><span class="odds-after">1.90</span></strong>
+                  </div>
+                  <div class="other-quote" data-arb-reveal="1:1"><div class="reveal-content quote-row"><span>Blue wins</span><strong>1.77</strong></div></div>
+                </div>
+              </div>
+              <div class="crew-area" data-arb-crew data-arb-reveal="2:2">
+                <div class="reveal-content">
+                  <div class="crew-cards">
+                    <div class="crew-person">
+                      <img class="cutout" src="./media/edoardo-cutout.png" alt="" width="112" height="112">
+                      <strong>Edoardo <span class="crew-surname">Carnevale</span></strong><span class="crew-chip" data-arb-stake="20" data-arb-side="orange">20<span class="crew-unit"> units</span></span>
+                    </div>
+                    <div class="crew-person">
+                      <img class="cutout" src="./media/marco-cutout.png" alt="" width="112" height="112">
+                      <strong>Marco <span class="crew-surname">Piacentini</span></strong><span class="crew-chip" data-arb-stake="20" data-arb-side="orange">20<span class="crew-unit"> units</span></span>
+                    </div>
+                    <div class="crew-person">
+                      <img class="cutout" src="./media/enrique-cutout.png" alt="" width="112" height="112">
+                      <strong>Enrique <span class="crew-surname">Scarano</span></strong><span class="crew-chip" data-arb-stake="10" data-arb-side="orange">10<span class="crew-unit"> units</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-line" data-arb-reveal="2:4">
+                <div class="reveal-content">
+                  <span class="ticket-pending">Allocating <strong><span data-arb-total="orange">0</span> / 50</strong> units</span>
+                  <span class="ticket-accepted"><strong>Accepted</strong> · 50 units at 2.10</span>
+                </div>
+              </div>
+              <div class="payout-line" data-arb-reveal="4:4">
+                <div class="reveal-content">
+                  <span class="payout-if">If Orange wins</span>
+                  <span class="payout-winner">Winning ticket</span>
+                  <span class="payout-loser">Losing ticket</span>
+                  <strong class="payout-win">105 units</strong>
+                  <strong class="payout-loss">0 units</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-arb-flights aria-hidden="true"></div>
+
+          <div class="odds-key" data-arb-reveal="1:1">
+            <div class="reveal-content odds-explained">
+              <strong>What does 2.10 mean?</strong>
+              <span class="return-example"><span>1 unit staked</span><span aria-hidden="true">→</span><strong>2.10 returned if it wins</strong></span>
+              <small>The return includes the original unit. With two equal bets, the winner must return twice its stake to break even.</small>
+            </div>
+          </div>
+
+          <div class="window-message" data-arb-reveal="3:3">
+            <div class="reveal-content window-explained">
+              <div><strong>The opportunity closes.</strong> At the new odds, a fresh 50-unit bet on Orange pays only 95 if Orange wins.</div>
+              <div class="window-math" aria-label="95 returned against 100 staked"><span>95 returned</span><strong aria-hidden="true">&lt;</strong><span>100 staked</span></div>
+              <small>Even if the team rebalanced the new bets, the same payout in both outcomes would be just 99.75 units.</small>
+            </div>
+          </div>
+
+          <div class="settle-panel" data-arb-reveal="4:4">
+            <div class="reveal-content">
+              <div class="winner-selector" data-arb-controls hidden role="group" aria-label="Choose a simulated winner">
+                <button type="button" data-arb-winner="blue">Blue wins</button>
+                <button type="button" data-arb-winner="orange">Orange wins</button>
+              </div>
+              <div class="return-bar" role="img" aria-label="Of the 105 units returned, 100 cover the stakes and 5 are profit">
+                <span class="return-bar-stake"></span><span class="return-bar-profit"></span>
+              </div>
+              <div class="settlement-summary">
+                <div class="settlement-stat"><span>Total staked</span><strong>100 units</strong></div>
+                <div class="settlement-stat"><span>Total returned</span><strong>105 units</strong></div>
+                <div class="settlement-stat settlement-profit"><span>Simulated profit</span><strong>+5 units</strong><small>5% of the total staked</small></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="window-notes">
-          <p><strong>Already accepted</strong> The accepted bets keep their 2.10 price.</p>
-          <p><strong>New entry closed</strong> At 1.90, 50 units return only 95 if Orange wins.</p>
-        </div>
-      </section>
+      </div>
 
-      <section class="scene" data-arb-scene="3">
-        <header class="scene-heading">
-          <h2>Either winner returns 105 units.</h2>
-          <p>Only one side pays out. Its 50-unit stake at 2.10 returns 105, including that stake.</p>
-        </header>
-        <div class="winner-selector" data-arb-controls hidden role="group" aria-label="Simulate match winner">
-          <button type="button" data-arb-winner="blue">Blue wins</button>
-          <button type="button" data-arb-winner="orange">Orange wins</button>
-        </div>
-        <div class="settlement-grid">
-          <div class="settlement-branch lane-a"><span>If Blue wins</span><strong>105 returned</strong><small>Site A pays · Site B returns 0</small></div>
-          <div class="settlement-branch lane-b"><span>If Orange wins</span><strong>105 returned</strong><small>Site B pays · Site A returns 0</small></div>
-        </div>
-        <div class="settlement-summary">
-          <div class="settlement-stat"><span>Total staked</span><strong>100</strong></div>
-          <div class="settlement-stat"><span>Total returned</span><strong>105</strong></div>
-          <div class="settlement-stat settlement-profit"><span>Simulated profit</span><strong>+5%</strong></div>
-        </div>
-      </section>
-
-      <p class="sr-only" data-arb-announcement aria-live="polite"></p>
-      <p class="board-note">Illustrative reconstruction with fictional prices and stakes. The result assumes both stakes were accepted at those prices and settled on the same match winner under the same rules.</p>
+      <p class="sr-only" data-arb-announcement aria-live="polite" aria-atomic="true"></p>
+      <div data-arb-reveal="4:4">
+        <p class="board-note reveal-content">Illustrative reconstruction with fictional prices, stakes and allocations. The result requires both bets to be accepted before the odds change and both sites to settle the same match winner. If either bet fails, the two outcomes are no longer covered.</p>
+      </div>
     </section>
   </main>
 </body>
