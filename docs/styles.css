@@ -131,18 +131,18 @@ h1 {
   color: var(--accent);
 }
 
-.case-studies {
+.link-section {
   margin-top: 2rem;
   padding-top: 1.15rem;
   border-top: 1px solid var(--line);
 }
 
-.case-studies h2 {
+.link-section h2 {
   margin: 0;
   font-size: 1.2rem;
 }
 
-.case-studies ul {
+.link-section ul {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.65rem;
@@ -151,7 +151,7 @@ h1 {
   padding: 0;
 }
 
-.case-studies a {
+.link-section a {
   display: inline-flex;
   align-items: center;
   gap: .35em;
@@ -164,6 +164,10 @@ h1 {
 a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
+}
+
+@media (min-width: 57rem) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 42rem) {
