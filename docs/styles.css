@@ -131,6 +131,36 @@ h1 {
   color: var(--accent);
 }
 
+.case-studies {
+  margin-top: 2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-studies h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.case-studies ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.65rem;
+  list-style: none;
+  margin: .25rem 0 0;
+  padding: 0;
+}
+
+.case-studies a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: .23em;
+}
+
 a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
