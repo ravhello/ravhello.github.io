@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f8f2;
+  --card: #ffffff;
+  --ink: #14332a;
+  --muted: #3b5e52;
+  --line: #bbcfc1;
+  --accent: #185c46;
+  --focus: #885006;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: linear-gradient(160deg, #edf5e9, var(--paper) 40rem);
+  min-height: 100vh;
+}
+
+.frame {
+  width: min(100% - 2.5rem, 62rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: .5rem auto auto .5rem;
+  padding: .65rem .9rem;
+  transform: translateY(calc(-100% - 1rem));
+  background: var(--card);
+  color: var(--ink);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: .8rem;
+}
+
+.site-header a {
+  color: var(--accent);
+  text-underline-offset: .23em;
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 2.75rem;
+}
+
+.wordmark {
+  font-size: 1.125rem;
+  font-weight: 720;
+}
+
+.site-link { font-weight: 600; }
+
+main { padding-block: clamp(2.5rem, 7vw, 5rem) 4rem; }
+
+h1 {
+  font-size: clamp(2.55rem, 6vw, 4.65rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.5vw, 1.26rem);
+  line-height: 1.55;
+  margin: 1rem 0 2.2rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project {
+  display: block;
+  position: relative;
+  height: 100%;
+  min-height: 9.5rem;
+  padding: 1.35rem 3.6rem 1.35rem 1.4rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .95rem;
+  text-decoration: none;
+}
+
+.project:hover {
+  background: #ecf5eb;
+  border-color: var(--accent);
+}
+
+.project:hover h2 { text-decoration: underline; }
+
+.project h2 {
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0 0 .6rem;
+  text-underline-offset: .16em;
+}
+
+.project p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.arrow {
+  position: absolute;
+  inset: 1.2rem 1.2rem auto auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e3efe2;
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 42rem) {
+  .project-grid { grid-template-columns: 1fr; }
+  .project { min-height: 0; }
+}
