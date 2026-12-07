@@ -17,7 +17,7 @@
   <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
   <link rel="preload" href="/assets/portfolio/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=palletways-preview">
 </head>
 <body class="portfolio-page portfolio-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,10 +39,19 @@
         <p>Explore my work in applied AI, automation and developer tools through interactive demos, experiments and open-source code.</p>
         <a class="hero-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
-      <a class="hero-feature" href="/Insightfully-3D-bin-packing/#palletways">
-        <img src="/assets/portfolio/palletways.webp" width="1100" height="578" alt="A simulated trailer loaded with 42 pallets on two levels" fetchpriority="high">
+      <a class="hero-feature" href="/Insightfully-3D-bin-packing/#palletways" aria-labelledby="featured-packing-title" aria-describedby="featured-packing-comparison featured-packing-context">
+        <span class="hero-load-comparison" id="featured-packing-comparison">
+          <span class="hero-load-option">
+            <span class="hero-load-label"><strong>33</strong> <span>pallets <small>Floor only</small></span></span>
+            <img src="/assets/portfolio/palletways-floor.webp" width="840" height="396" alt="">
+          </span>
+          <span class="hero-load-option hero-load-option-stacked">
+            <span class="hero-load-label"><strong>42</strong> <span>pallets <small>Two levels</small></span></span>
+            <img src="/assets/portfolio/palletways-stacked.webp" width="840" height="396" alt="" fetchpriority="high">
+          </span>
+        </span>
         <span class="hero-feature-caption">
-          <span><small>Logistics optimization</small><strong>Palletways · 3D load planning</strong></span>
+          <span><strong id="featured-packing-title">Palletways · 3D load planning</strong><small id="featured-packing-context">Same simulated trailer</small></span>
           <b aria-hidden="true">↗</b>
         </span>
       </a>
@@ -52,11 +61,14 @@
       <ul class="project-grid" role="list">
         <li class="project-case">
           <a class="project-card case-card" href="/Insightfully-3D-bin-packing/" aria-labelledby="packing-title" aria-describedby="packing-description">
-            <div class="case-media" aria-hidden="true"><span>33</span><b>→</b><span>42</span><small>Euro pallets</small></div>
+            <div class="case-media" aria-hidden="true">
+              <img src="/assets/portfolio/palletways-stacked.webp" width="840" height="396" alt="" loading="lazy" decoding="async">
+              <div class="case-media-count"><span>33</span><b>→</b><strong>42</strong><small>pallets</small></div>
+            </div>
             <div class="project-copy">
               <p class="category">Logistics optimization</p>
               <h3 id="packing-title">Insightfully 3D Bin Packing</h3>
-              <p class="project-description" id="packing-description">Inspect a 3D load plan with weight and stacking constraints, then run the public solver.</p>
+              <p class="project-description" id="packing-description">Compare 33 floor-loaded pallets with 42 on two levels, then try the public solver.</p>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
