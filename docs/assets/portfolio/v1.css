@@ -139,7 +139,7 @@ body.portfolio-page {
 }
 
 @media (max-width: 385px) {
-  .portfolio-bar .portfolio-bar-inner { min-height: 3.65rem; }
+  .portfolio-bar .portfolio-bar-inner { width: calc(100% - 1.35rem); min-height: 3.65rem; column-gap: .55rem; }
   .portfolio-bar .portfolio-brand { font-size: .88rem; gap: .45rem; }
   .portfolio-bar .portfolio-wordmark { width: 1.98rem; height: 1.98rem; }
   .portfolio-bar .portfolio-nav a { font-size: .8rem; }
