@@ -3,103 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore ravhello’s project demos, technical documentation and contributions.">
-  <title>Project demos · ravhello</title>
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Explore Riccardo Ravello’s software, interactive demos and open-source contributions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riccardo Ravello — Project Portfolio">
+  <meta property="og:description" content="Interactive demos and open-source projects in applied AI, automation and developer tools.">
+  <meta property="og:url" content="https://ravhello.github.io/">
+  <meta property="og:image" content="https://ravhello.github.io/assets/portfolio/palletways.webp">
+  <meta property="og:image:alt" content="Palletways simulated trailer with 42 pallets arranged on two levels.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Riccardo Ravello — Project Portfolio</title>
   <link rel="canonical" href="https://ravhello.github.io/">
+  <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
+  <link rel="preload" href="/assets/portfolio/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/portfolio/v1.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
-  <header class="site-header frame">
-    <nav aria-label="Related sites">
-      <a class="wordmark" href="https://github.com/ravhello" aria-label="ravhello on GitHub">ravhello</a>
-      <a class="site-link" href="https://insightfully.it/en/">Insightfully <span aria-hidden="true">↗</span></a>
-    </nav>
+<body class="portfolio-page portfolio-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a class="portfolio-brand" href="/" aria-current="page">
+        <span class="portfolio-wordmark" aria-hidden="true">RR</span><span>Riccardo Ravello</span>
+      </a>
+      <nav class="portfolio-nav" aria-label="Portfolio">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/ravhello">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
-  <main class="frame" id="projects" tabindex="-1">
-    <h1>Project demos</h1>
-    <p class="intro">Explore interactive demos, technical documentation and open-source contributions.</p>
-    <ul class="project-grid" role="list">
-      <li>
-        <a class="project" href="https://ravhello.github.io/Insightfully-3D-bin-packing/" aria-labelledby="packing-title" aria-describedby="packing-description">
-          <h2 id="packing-title">Insightfully 3D Bin Packing</h2>
-          <p id="packing-description">Inspect a 3D load plan with weight and stacking constraints.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/presence-bridge/" aria-labelledby="presence-title" aria-describedby="presence-description">
-          <h2 id="presence-title">Presence Bridge</h2>
-          <p id="presence-description">See how local Bluetooth signals help Home Assistant estimate which room an iPhone is in.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/codex-claude-ntfy-notifier/" aria-labelledby="notifier-title" aria-describedby="notifier-description">
-          <h2 id="notifier-title">Codex &amp; Claude Code ntfy Notifier</h2>
-          <p id="notifier-description">Replay how task notifications recover from delivery failures and avoid duplicates.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/MyHOME/" aria-labelledby="myhome-title" aria-describedby="myhome-description">
-          <h2 id="myhome-title">MyHOME</h2>
-          <p id="myhome-description">Try a simulated Home Assistant dashboard for BTicino scenes, climate and audio.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/hackathon/" aria-labelledby="recommendation-title" aria-describedby="recommendation-description">
-          <h2 id="recommendation-title">YourNextPurchase</h2>
-          <p id="recommendation-description">See how purchase history, basket contents and stock affect product recommendations.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/" aria-labelledby="flappy-title" aria-describedby="flappy-description">
-          <h2 id="flappy-title">Flappy Bird Reinforcement Learning</h2>
-          <p id="flappy-description">Compare Monte Carlo and SARSA(λ) on matched seeds and follow the two agents in a replay.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/codex-queue/" aria-labelledby="queue-title" aria-describedby="queue-description">
-          <h2 id="queue-title">Codex Queue</h2>
-          <p id="queue-description">See how queued prompts resume in an existing Codex chat after usage limits reset.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/MLOps/" aria-labelledby="mlops-title" aria-describedby="mlops-description">
-          <h2 id="mlops-title">Delivery Data Prep</h2>
-          <p id="mlops-description">Follow how synthetic delivery records are cleaned and split for a regression study.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-      <li>
-        <a class="project" href="https://ravhello.github.io/baccarat/" aria-labelledby="baccarat-title" aria-describedby="baccarat-description">
-          <h2 id="baccarat-title">Baccarat Tie Lab</h2>
-          <p id="baccarat-description">Explore exact tie probabilities and reproducible simulations for eight-deck baccarat.</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
-    <section class="link-section" aria-labelledby="supporting-projects-title">
-      <h2 id="supporting-projects-title">Supporting tools and forks</h2>
-      <ul role="list">
-        <li><a href="https://ravhello.github.io/whatsapp-mcp/">WhatsApp MCP <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://ravhello.github.io/presence-pair-build-runner/">Presence Pair Build Runner <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://ravhello.github.io/awesome-codex-cli/">Awesome Codex CLI <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://ravhello.github.io/default/">HACS Default Registry <span aria-hidden="true">↗</span></a></li>
+  <main class="frame" id="main" tabindex="-1">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">Software you can <em>see in action.</em></h1>
+        <p>Explore my work in applied AI, automation and developer tools through interactive demos, experiments and open-source code.</p>
+        <a class="hero-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="hero-feature" href="/Insightfully-3D-bin-packing/">
+        <img src="/assets/portfolio/palletways.webp" width="1100" height="578" alt="A simulated trailer loaded with 42 pallets on two levels" fetchpriority="high">
+        <span class="hero-feature-caption">
+          <span><small>Logistics optimization</small><strong>Palletways · 3D load planning</strong></span>
+          <b aria-hidden="true">↗</b>
+        </span>
+      </a>
+    </section>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="project-grid" role="list">
+        <li class="project-case">
+          <a class="project-card case-card" href="/Insightfully-3D-bin-packing/">
+            <div class="case-media" aria-hidden="true"><span>33</span><b>→</b><span>42</span><small>Euro pallets</small></div>
+            <div class="project-copy">
+              <p class="category">Logistics optimization</p>
+              <h3>Insightfully 3D Bin Packing</h3>
+              <p class="project-description">Inspect a 3D load plan with weight and stacking constraints, then run the public solver.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/presence-bridge/">
+            <div class="project-media"><img src="/assets/portfolio/presence-bridge.webp" width="720" height="400" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Home automation</p>
+              <h3>Presence Bridge</h3>
+              <p class="project-description">Follow an iPhone through an apartment and see how Bluetooth readings become room estimates.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/hackathon/">
+            <div class="project-media"><img src="/assets/portfolio/your-next-purchase.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Applied machine learning</p>
+              <h3>YourNextPurchase</h3>
+              <p class="project-description">Watch a shop recommend products as purchase history, baskets and availability change.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/codex-claude-ntfy-notifier/">
+            <div class="project-media"><img src="/assets/portfolio/notifier.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Developer tools</p>
+              <h3>Codex &amp; Claude Code Notifier</h3>
+              <p class="project-description">Follow a finished coding task from the CLI to notifications across your devices.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/MyHOME/">
+            <div class="project-media"><img src="/assets/portfolio/myhome.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Home automation</p>
+              <h3>MyHOME for Home Assistant</h3>
+              <p class="project-description">See how a BTicino installation exposes energy, shutters, lighting and more in Home Assistant.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/codex-queue/">
+            <div class="project-media"><img src="/assets/portfolio/codex-queue.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Developer tools</p>
+              <h3>Codex Queue</h3>
+              <p class="project-description">Queue prompts, follow multiple coding sessions and review outcomes from one dashboard.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/Flappy-Bird-Reinforcement-Learning/">
+            <div class="project-media"><img src="/assets/portfolio/flappy.webp" width="720" height="404" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Reinforcement learning</p>
+              <h3>Flappy Bird RL</h3>
+              <p class="project-description">Compare Monte Carlo and SARSA(λ) across multiple seeds and watch a matched replay.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/MLOps/">
+            <div class="project-media pipeline-media" aria-hidden="true">
+              <div><strong>16</strong><span>Raw rows</span></div><b>→</b>
+              <div><strong>13</strong><span>Valid rows</span></div><b>→</b>
+              <div><strong>7 / 3 / 3</strong><span>Data splits</span></div>
+            </div>
+            <div class="project-copy">
+              <p class="category">Data engineering</p>
+              <h3>Delivery Data Prep</h3>
+              <p class="project-description">Run a synthetic delivery dataset through validation, encoding and reproducible splits.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/baccarat/">
+            <div class="project-media"><img src="/assets/portfolio/baccarat.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Statistical simulation</p>
+              <h3>Baccarat Tie Lab</h3>
+              <p class="project-description">Inspect an eight-deck simulation and the evidence behind the Tie-counting model.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
       </ul>
     </section>
-    <section class="link-section" aria-labelledby="case-studies-title">
-      <h2 id="case-studies-title">Case studies on Insightfully</h2>
-      <ul role="list">
-        <li><a href="https://insightfully.it/en/projects/palletways/">Palletways · 42-pallet simulation <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://insightfully.it/en/projects/#yournextpurchase">YourNextPurchase · Retail recommender <span aria-hidden="true">↗</span></a></li>
-      </ul>
-    </section>
+    <div class="home-bottom">
+      <section class="support" aria-labelledby="support-title">
+        <h2 id="support-title">Tools &amp; contributions</h2>
+        <ul class="support-list" role="list">
+        <li><a href="/whatsapp-mcp/"><strong>WhatsApp MCP</strong><span>WhatsApp messaging through a local MCP server</span><b aria-hidden="true">↗</b></a></li>
+        <li><a href="/presence-pair-build-runner/"><strong>Presence Pair Build Runner</strong><span>Git-based build dispatch for the iOS app</span><b aria-hidden="true">↗</b></a></li>
+        <li><a href="/awesome-codex-cli/"><strong>Awesome Codex CLI</strong><span>Curated list and Codex Queue contribution</span><b aria-hidden="true">↗</b></a></li>
+        <li><a href="/default/"><strong>HACS Default Registry</strong><span>Registry contribution for Presence Bridge</span><b aria-hidden="true">↗</b></a></li>
+        </ul>
+      </section>
+      <section class="case-studies" aria-labelledby="case-title">
+        <h2 id="case-title">Case studies on Insightfully</h2>
+        <ul role="list">
+          <li><a href="https://insightfully.it/en/projects/palletways/">Palletways <span>42-pallet simulation <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="https://insightfully.it/en/projects/#yournextpurchase">YourNextPurchase <span>Hackathon-winning recommender <b aria-hidden="true">↗</b></span></a></li>
+        </ul>
+      </section>
+    </div>
   </main>
+  <footer class="portfolio-footer">
+    <div class="frame home-footer">
+      <span>Riccardo Ravello</span>
+      <nav aria-label="Related sites">
+        <a href="https://github.com/ravhello">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://insightfully.it/en/">Insightfully <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
