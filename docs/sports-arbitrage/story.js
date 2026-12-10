@@ -21,7 +21,6 @@
   const totals = new Map(
     [...story.querySelectorAll("[data-arb-total]")].map((element) => [element.dataset.arbTotal, element]),
   );
-  const opening = story.querySelector("[data-arb-autoplay]") ?? story;
   const crew = [...story.querySelectorAll("[data-arb-crew]")];
   const launches = [850, 1550, 2250, 2950, 3650];
   const travelTime = 650;
@@ -56,7 +55,6 @@
   let winnerSelected = false;
   let previousFrame = null;
   let frameId = 0;
-  let observer;
   let focusTimer = 0;
 
   function updateProgress() {
@@ -199,11 +197,6 @@
     updateProgress();
   }
 
-  function stopAutoplay() {
-    observer?.disconnect();
-    observer = null;
-  }
-
   function pause() {
     playback = "idle";
     previousFrame = null;
@@ -253,7 +246,6 @@
   }
 
   function play() {
-    stopAutoplay();
     if (complete) {
       elapsed = 0;
       complete = false;
@@ -277,7 +269,6 @@
 
   function moveTo(index) {
     if (!Number.isInteger(index) || index < 0 || index > lastBeat) return;
-    stopAutoplay();
     pause();
     complete = index === lastBeat;
     const eventTime = eventAt[index] || 0;
@@ -311,13 +302,7 @@
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
-      if (observer) {
-        observer.unobserve(opening);
-        observer.observe(opening);
-      }
-      return;
-    }
+    if (!document.hidden) return;
     if (playback === "preview") {
       elapsed = eventAt[beat];
       updateEvents();
@@ -328,7 +313,6 @@
   });
   reducedMotion.addEventListener("change", (event) => {
     if (!event.matches) return;
-    stopAutoplay();
     if (eventAt[beat] && elapsed < eventAt[beat]) {
       elapsed = eventAt[beat];
       updateEvents();
@@ -346,12 +330,25 @@
   for (const controls of story.querySelectorAll("[data-arb-controls]")) controls.hidden = false;
   if (flightLayer) window.addEventListener("resize", updateFlights);
 
-  if (!reducedMotion.matches && "IntersectionObserver" in window) {
-    observer = new IntersectionObserver(([entry]) => {
-      if (!observer || document.hidden || !entry?.isIntersecting) return;
-      const visibleHeight = Math.min(entry.boundingClientRect.height * 0.65, (entry.rootBounds?.height ?? window.innerHeight) * 0.55);
-      if (entry.intersectionRect.height >= visibleHeight) play();
-    }, { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] });
-    observer.observe(opening);
+  const preview = document.querySelector("[data-arb-preview]");
+  const previewButtons = [...preview.querySelectorAll("[data-arb-choose]")];
+  const previewAnnouncement = preview.querySelector("[data-arb-preview-live]");
+
+  for (const button of previewButtons) {
+    button.addEventListener("click", () => {
+      const winner = button.dataset.arbChoose;
+      if (preview.dataset.winner === winner) return;
+      preview.dataset.winner = winner;
+      for (const option of previewButtons) {
+        option.setAttribute("aria-pressed", String(option === button));
+      }
+      const player = winner === "blue" ? "Blue" : "Orange";
+      previewAnnouncement.textContent = player + " wins. 105 returned, 5 units more than the total stake.";
+    });
   }
+
+  document.querySelector("[data-arb-start]").addEventListener("click", () => {
+    if (playback !== "play") play();
+  });
+  for (const control of document.querySelectorAll("[data-arb-preview-controls]")) control.hidden = false;
 })();

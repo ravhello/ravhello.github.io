@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sports betting arbitrage | Riccardo Ravello</title>
-  <meta name="description" content="Follow an animated reconstruction of a sports arbitrage project, from identifying different odds to comparing the two possible payouts.">
+  <meta name="description" content="A sports arbitrage project in one simulated match, plus how the same data collection workflow can help a business compare prices.">
   <link rel="canonical" href="https://ravhello.github.io/sports-arbitrage/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sports betting arbitrage · Interactive explainer">
-  <meta property="og:description" content="One match, two different prices. Follow the team from spotting the gap to comparing the two possible payouts.">
+  <meta property="og:description" content="One match, two betting sites. See how 100 units returned 105 in either outcome in this simulated match.">
   <meta property="og:url" content="https://ravhello.github.io/sports-arbitrage/">
   <meta property="og:image" content="https://ravhello.github.io/sports-arbitrage/media/cover.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./demo.css">
   <link rel="stylesheet" href="./story.css">
-  <script src="./story.js" defer></script>
+  <link rel="stylesheet" href="./case.css">
+  <script src="./story.js?v=case-2" defer></script>
 </head>
 <body>
   <main class="page-shell">
@@ -28,18 +29,47 @@
       <span class="project-label">Independent project · 2019–2021</span>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <h1 id="page-title">Sports betting arbitrage</h1>
-        <p class="hero-copy">Follow one tennis match to see how the team used different odds on two betting sites to cover both possible winners.</p>
+    <section class="hero case-opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <p class="case-kicker">Sports betting arbitrage</p>
+        <h1 id="page-title">Same return.<br><em>Either winner.</em></h1>
+        <p class="hero-copy">Two betting sites priced the same match differently.</p>
       </div>
-      <div class="hero-person">
-        <img class="person-avatar" src="./media/riccardo-cutout.png" alt="" width="68" height="68">
-        <div><strong>Riccardo Ravello</strong><small>Founder and team lead</small></div>
+
+      <div class="instant-result" data-arb-preview data-winner="blue">
+        <div class="instant-top">
+          <p>Simulated match</p>
+          <div class="instant-pick" role="group" aria-label="Choose who wins the simulated match" data-arb-preview-controls hidden>
+            <button type="button" class="instant-blue" data-arb-choose="blue" aria-pressed="true">Blue wins</button>
+            <button type="button" class="instant-orange" data-arb-choose="orange" aria-pressed="false">Orange wins</button>
+          </div>
+        </div>
+
+        <dl class="instant-totals" aria-label="Result either way, in units">
+          <div><dt>Staked</dt><dd>100</dd></div>
+          <div><dt>Returned</dt><dd>105</dd></div>
+          <div><dt>Simulated profit</dt><dd>+5</dd></div>
+        </dl>
+
+        <div class="instant-tickets">
+          <div class="instant-ticket instant-blue">
+            <div class="instant-ticket-name"><strong>Blue</strong><span>Site A · 50 units</span></div>
+            <div class="instant-ticket-return"><strong data-pays-if="blue">105</strong><strong data-pays-if="orange">0</strong><span>returned</span></div>
+          </div>
+          <div class="instant-ticket instant-orange">
+            <div class="instant-ticket-name"><strong>Orange</strong><span>Site B · 50 units</span></div>
+            <div class="instant-ticket-return"><strong data-pays-if="orange">105</strong><strong data-pays-if="blue">0</strong><span>returned</span></div>
+          </div>
+        </div>
+
+        <p class="instant-note">Both bets accepted. Only the winner pays.</p>
+        <p class="sr-only" data-arb-preview-live aria-live="polite" aria-atomic="true"></p>
+        <noscript><p class="instant-note">With Orange as the winner, Site B pays 105 and Site A pays 0.</p></noscript>
       </div>
+      <a class="case-play" href="#demo" data-arb-start data-arb-preview-controls hidden>See how it works <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="story-board" data-arb-story aria-label="Sports betting arbitrage demonstration">
+    <section class="story-board" id="demo" tabindex="-1" data-arb-story aria-label="Sports betting arbitrage demonstration">
       <header class="story-toolbar">
         <p class="board-caption">Simulated match <span>·</span> One winner</p>
         <div class="board-controls" data-arb-controls hidden>
@@ -61,38 +91,38 @@
         <div class="story-beat" data-arb-reveal="0:0">
           <div class="reveal-content">
             <h2>One match, two possible winners</h2>
-            <p>A bet on Blue pays only if Blue wins. A bet on Orange pays only if Orange wins.</p>
+            <p>Blue or Orange. One winning bet.</p>
           </div>
         </div>
         <div class="story-beat" data-arb-reveal="1:1">
           <div class="reveal-content">
-            <h2>Each site gives a better price on a different player</h2>
-            <p>Site A offers the higher payout on Blue. Site B offers the higher payout on Orange. Both of those odds are 2.10.</p>
+            <h2>Different sites, different odds</h2>
+            <p>Site A pays more on Blue. Site B pays more on Orange.</p>
           </div>
         </div>
         <div class="story-beat" data-arb-reveal="2:2">
           <div class="reveal-content">
             <h2>100 units, split across two bets</h2>
-            <p>Riccardo coordinates the split. Five teammates contribute from their available balances until both sides have 50 units.</p>
+            <p>The replay uses fictional allocations. Each bet gets 50 units.</p>
           </div>
         </div>
         <div class="story-beat" data-arb-reveal="3:3">
           <div class="reveal-content">
-            <h2>The odds drop after both bets go through</h2>
-            <p>Site B changes the odds on Orange from 2.10 to 1.90. The two bets already accepted keep their original odds.</p>
+            <h2>The odds drop after acceptance</h2>
+            <p>Site B drops from 2.10 to 1.90. The accepted bets keep 2.10.</p>
           </div>
         </div>
         <div class="story-beat" data-arb-reveal="4:4">
           <div class="reveal-content">
             <h2>Only the winning bet pays</h2>
-            <p>One bet wins and returns 50 × 2.10 = 105 units. The other returns zero. <span data-arb-controls hidden>Try either winner and watch the same result.</span></p>
+            <p>50 × 2.10 = 105 units. The other bet returns zero.</p>
           </div>
         </div>
       </div>
 
       <div class="court-intro" data-arb-reveal="0:0">
         <div class="reveal-content">
-          <div class="court-visual" data-arb-autoplay aria-label="Fictional tennis match between Blue and Orange">
+          <div class="court-visual" aria-label="Fictional tennis match between Blue and Orange">
             <div class="court-net" aria-hidden="true"></div>
             <div class="player-chip lane-a">
               <span aria-hidden="true"></span><strong>Blue</strong><span>Can win the match</span>
@@ -210,7 +240,7 @@
             <div class="reveal-content odds-explained">
               <strong>What does 2.10 mean?</strong>
               <span class="return-example"><span>1 unit staked</span><span aria-hidden="true">→</span><strong>2.10 returned if it wins</strong></span>
-              <small>The return includes the original unit. With two equal bets, the winner must return twice its stake to break even.</small>
+              <small>The return includes the original stake.</small>
             </div>
           </div>
 
@@ -218,7 +248,7 @@
             <div class="reveal-content window-explained">
               <div><strong>The opportunity closes.</strong> At the new odds, a fresh 50-unit bet on Orange pays only 95 if Orange wins.</div>
               <div class="window-math" aria-label="95 returned against 100 staked"><span>95 returned</span><strong aria-hidden="true">&lt;</strong><span>100 staked</span></div>
-              <small>Even if the team rebalanced the new bets, the same payout in both outcomes would be just 99.75 units.</small>
+              <details class="odds-detail"><summary>What if we split the stake differently?</summary><p>At the new odds, the same payout for both winners would be about 99.75 units on 100 staked.</p></details>
             </div>
           </div>
 
@@ -243,9 +273,75 @@
 
       <p class="sr-only" data-arb-announcement aria-live="polite" aria-atomic="true"></p>
       <div data-arb-reveal="4:4">
-        <p class="board-note reveal-content">Illustrative reconstruction with fictional prices, stakes and allocations. The result requires both bets to be accepted before the odds change and both sites to settle the same match winner. If either bet fails, the two outcomes are no longer covered.</p>
+        <p class="board-note reveal-content">Fictional odds and stakes. The result assumes both bets were accepted at the quoted odds and settled the same way.</p>
       </div>
     </section>
+
+    <div class="arb-context">
+      <section class="arb-context-section" aria-labelledby="arb-built-title">
+        <h2 id="arb-built-title">What I built</h2>
+        <ul class="arb-build-flow">
+          <li>
+            <span class="arb-build-mark arb-build-mark-source" aria-hidden="true"></span>
+            <h3>Collect the odds</h3>
+            <p>I integrated APIs and used Power Query to standardise odds in the BetBurger workbook.</p>
+          </li>
+          <li>
+            <span class="arb-build-mark arb-build-mark-compare" aria-hidden="true"></span>
+            <h3>Compare and calculate</h3>
+            <p>I compared odds, calculated stakes and tracked balances and results.</p>
+          </li>
+          <li>
+            <span class="arb-build-mark arb-build-mark-review" aria-hidden="true"></span>
+            <h3>Coordinate the team</h3>
+            <p>I led the team. We reviewed the numbers before making each decision.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="arb-context-section" aria-labelledby="arb-retail-title">
+        <h2 id="arb-retail-title">Turn web prices into alerts</h2>
+        <figure class="arb-retail">
+          <figcaption class="arb-retail-heading">
+            <span>Example · tracking the same product across two stores</span>
+            <span class="arb-retail-sku">SKU KTL-01</span>
+          </figcaption>
+          <div class="arb-retail-flow">
+            <div class="arb-retail-stage">
+              <h3>Store listings</h3>
+              <div class="arb-retail-sources">
+                <div><span>Store A</span><strong>€89</strong></div>
+                <div><span>Store B</span><strong>€99</strong></div>
+              </div>
+            </div>
+            <span class="arb-retail-arrow" aria-hidden="true">→</span>
+            <div class="arb-retail-stage">
+              <h3>One comparison sheet</h3>
+              <table>
+                <caption class="sr-only">Fictional prices for one SKU, including delivery</caption>
+                <thead><tr><th scope="col">Store</th><th scope="col">Previous</th><th scope="col">Today</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">A</th><td>€99</td><td>€89</td></tr>
+                  <tr><th scope="row">B</th><td>€99</td><td>€99</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="arb-retail-arrow" aria-hidden="true">→</span>
+            <div class="arb-retail-stage arb-retail-review">
+              <h3>Price change flagged</h3>
+              <strong class="arb-retail-delta">−€10</strong>
+              <p>Store A cut its price. The pricing team can review its price.</p>
+            </div>
+          </div>
+          <p class="arb-retail-note">Official feeds or permitted scraping supply the data. Fictional prices include delivery.</p>
+        </figure>
+      </section>
+
+      <section class="arb-context-credits" aria-labelledby="arb-credits-title">
+        <h2 id="arb-credits-title">Project team</h2>
+        <p>Riccardo Ravello led the project. Teammates included Christian Raimondi, Paolo Rinaldi, Edoardo Carnevale, Marco Piacentini and Enrique Scarano.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
