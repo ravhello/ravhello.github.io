@@ -3,41 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scopone self-play · Technical replay</title>
+  <title>Scopone self-play · Riccardo Ravello</title>
   <meta name="description" content="Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.">
   <link rel="canonical" href="https://ravhello.github.io/technical-replays/scopone/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Scopone self-play · Technical replay">
   <meta property="og:description" content="Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.">
-  <link rel="stylesheet" href="../replays.css">
-  <link rel="stylesheet" href="../static/project-timeline.css">
-  <link rel="stylesheet" href="../static/scopone-tables.css">
-  <link rel="stylesheet" href="../static/scopone-transition.css">
-  <link rel="stylesheet" href="../static/scopone-factory.css">
-  <link rel="stylesheet" href="../static/project-selfplay.css">
-  <script defer src="strings.js"></script>
-  <script defer src="../static/project-viewport.js"></script>
-  <script defer src="../static/scopone-tables.js"></script>
-  <script defer src="../static/scopone-transition.js"></script>
-  <script defer src="../static/scopone-factory-plan.js"></script>
-  <script defer src="../static/scopone-factory.js"></script>
-  <script defer src="../static/project-selfplay.js"></script>
-  <script defer src="../inspector.js"></script>
+  <link rel="stylesheet" href="/technical-replays/replays.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-timeline.css">
+  <link rel="stylesheet" href="/technical-replays/static/scopone-tables.css">
+  <link rel="stylesheet" href="/technical-replays/static/scopone-transition.css">
+  <link rel="stylesheet" href="/technical-replays/static/scopone-factory.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-selfplay.css">
+  <script defer src="/technical-replays/scopone/strings.js"></script>
+  <script defer src="/technical-replays/static/project-viewport.js"></script>
+  <script defer src="/technical-replays/static/scopone-tables.js"></script>
+  <script defer src="/technical-replays/static/scopone-transition.js"></script>
+  <script defer src="/technical-replays/static/scopone-factory-plan.js"></script>
+  <script defer src="/technical-replays/static/scopone-factory.js"></script>
+  <script defer src="/technical-replays/static/project-selfplay.js"></script>
+  <script defer src="/technical-replays/live-state.js"></script>
+  <script defer src="/technical-replays/inspector.js"></script>
 </head>
 <body class="technical-page" data-case="scopone">
   <a class="skip" href="#main">Skip to content</a>
   <header class="lab-nav">
     <a class="lab-brand" href="/">Riccardo Ravello</a>
-    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#scopone">Insightfully ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://insightfully.it/en/projects/#scopone">Insightfully ↗</a></nav>
   </header>
   <main class="lab-frame" id="main">
     <header class="lab-intro">
       <p class="lab-field">Reinforcement learning</p>
       <h1>Scopone self-play</h1>
       <p>Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.</p>
-      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a></div>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a></div>
     </header>
-    <section class="lab-replays" aria-label="Interactive replay">
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
 <div class="sl-demo" data-selfplay>
       <header class="sl-header">
         <div class="sl-brand">
@@ -148,7 +150,8 @@
       <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
       <p class="lab-boundary">The checkpoint curve is an illustration. The optional digital twin is a separate simulated application of the training pattern.</p>
     </section>
+
   </main>
-  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#scopone">Public case ↗</a></footer>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="https://insightfully.it/en/projects/#scopone">Insightfully ↗</a></footer>
 </body>
 </html>

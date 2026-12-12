@@ -90,6 +90,40 @@
 .lab-replays { display: grid; gap: .85rem; min-width: 0; align-items: start; }
 .lab-replays > * { min-width: 0; }
 .lab-replays figure { margin: 0; }
+.lab-live {
+  display: grid;
+  gap: .55rem;
+  padding: .8rem clamp(.68rem, 2.2vw, 1.15rem);
+  border: 1px solid #506e63;
+  border-radius: .72rem;
+  background: linear-gradient(138deg, #1d423a, #172f32);
+  color: #eef8f3;
+}
+.lab-live h2 { margin: 0; font-size: .99rem; letter-spacing: -.02em; }
+.lab-live dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  margin: 0;
+}
+.lab-live dl > div {
+  min-width: 0;
+  padding: .32rem .48rem;
+  border: 1px solid #506e63;
+  border-radius: .42rem;
+  background: #e8fff20a;
+}
+.lab-live dt { color: #b6d6c9; font-size: .72rem; }
+.lab-live dd {
+  margin: 0;
+  color: #f1fff8;
+  font-size: .87rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lab-live p { margin: 0; font-size: .83rem; color: #c9ded6; }
+.lab-live h2, .lab-live dd, .lab-live p { text-wrap: pretty; }
 .lab-inspector {
   margin-top: 1.25rem;
   border: 1px solid var(--line);
@@ -127,6 +161,9 @@
 .lab-finding { font-weight: 760; margin: .25rem 0 0; }
 .lab-download { margin-top: .9rem; }
 .lab-boundary { margin: 0; border-top: 1px solid var(--line); background: #f0f3ea; color: var(--muted); font-size: .85rem; }
+.lab-model-notes { padding: 1rem clamp(.8rem, 3vw, 1.6rem); }
+.lab-model-notes h3 { margin: 1rem 0 .24rem; font-size: 1.02rem; }
+.lab-model-notes p { max-width: 78ch; margin: .55rem 0 0; color: var(--muted); font-size: .93rem; }
 .lab-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: .75rem; }
 .lab-index a { display: grid; gap: .55rem; min-width: 0; padding: 1.1rem; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
 .lab-index a:hover { border-color: var(--accent); }
@@ -139,4 +176,5 @@
   .lab-frame, .lab-nav, .lab-footer { width: calc(100% - 1rem); }
   .lab-intro { margin-top: 1.8rem; }
   .lab-table th, .lab-table td { padding-inline: .42rem; }
+  .lab-live dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

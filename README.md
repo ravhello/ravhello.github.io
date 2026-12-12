@@ -4,8 +4,8 @@ The [project index](https://ravhello.github.io/) links to the independently
 published project sites and Insightfully. GitHub Pages serves `docs/` from
 `main` as static files.
 
-The [technical replay index](https://ravhello.github.io/technical-replays/)
-combines public replay snapshots with interactive inspectors. Air France–KLM,
+The [project grid](https://ravhello.github.io/#projects) links to one case page
+per project. The pages run the animations with technical readouts and inspectors. Air France–KLM,
 Vinted Tracker, Generali reporting, Scopone, Spotlight, the market feed case
 and data quality reuse shipped public fixtures. The inspectors calculate their
 results in the browser. The Pages snapshots link back to each public case.

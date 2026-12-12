@@ -3,34 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Air France–KLM demand forecasting · Technical replay</title>
+  <title>Air France–KLM demand forecasting · Riccardo Ravello</title>
   <meta name="description" content="Follow ticket sales into a demand series, then compare model errors month by month on a 12-month holdout.">
   <link rel="canonical" href="https://ravhello.github.io/technical-replays/air-france-klm/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Air France–KLM demand forecasting · Technical replay">
   <meta property="og:description" content="Follow ticket sales into a demand series, then compare model errors month by month on a 12-month holdout.">
-  <link rel="stylesheet" href="../replays.css">
-  <link rel="stylesheet" href="../static/project-timeline.css">
-  <link rel="stylesheet" href="../static/project-forecast.css">
-  <script defer src="strings.js"></script>
-  <script defer src="../static/project-viewport.js"></script>
-  <script defer src="../static/project-forecast.js"></script>
-  <script defer src="../inspector.js"></script>
+  <link rel="stylesheet" href="/technical-replays/replays.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-timeline.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-forecast.css">
+  <script defer src="/technical-replays/air-france-klm/strings.js"></script>
+  <script defer src="/technical-replays/static/project-viewport.js"></script>
+  <script defer src="/technical-replays/static/project-forecast.js"></script>
+  <script defer src="/technical-replays/live-state.js"></script>
+  <script defer src="/technical-replays/inspector.js"></script>
 </head>
 <body class="technical-page" data-case="air-france-klm">
   <a class="skip" href="#main">Skip to content</a>
   <header class="lab-nav">
     <a class="lab-brand" href="/">Riccardo Ravello</a>
-    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#air-france-klm">Insightfully ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://insightfully.it/en/projects/#air-france-klm">Insightfully ↗</a></nav>
   </header>
   <main class="lab-frame" id="main">
     <header class="lab-intro">
       <p class="lab-field">Forecast evaluation</p>
       <h1>Air France–KLM demand forecasting</h1>
       <p>Follow ticket sales into a demand series, then compare model errors month by month on a 12-month holdout.</p>
-      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a><a href="https://insightfully.it/assets/air-france-klm-demand-forecasting-paper-highlighted.pdf">Original research paper ↗</a></div>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a><a href="https://insightfully.it/assets/air-france-klm-demand-forecasting-paper-highlighted.pdf">Original research paper ↗</a></div>
     </header>
-    <section class="lab-replays" aria-label="Interactive replay">
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
 <div class="fc-demo" data-forecast>
         <div class="fc-board">
           <div class="fc-bar">
@@ -187,17 +189,17 @@
         </div>
         <div class="fc-method">
           <div>
-            <img class="ui-icon" src="../static/assets/icons/database-green.svg" width="24" height="24" alt="" aria-hidden="true">
+            <img class="ui-icon" src="/technical-replays/static/assets/icons/database-green.svg" width="24" height="24" alt="" aria-hidden="true">
             <h3>Preparing the data series</h3>
             <p>In the Air France–KLM project, a SQL pipeline prepared the historical series and calendar features.</p>
           </div>
           <div>
-            <img class="ui-icon" src="../static/assets/icons/monitor-cog-green.svg" width="24" height="24" alt="" aria-hidden="true">
+            <img class="ui-icon" src="/technical-replays/static/assets/icons/monitor-cog-green.svg" width="24" height="24" alt="" aria-hidden="true">
             <h3>Model comparison</h3>
             <p>The project used GPUs to train the models. In the demo, SARIMA, XGBoost and LSTM learn from 84 months of synthetic data and forecast the next 12 months, held out for testing.</p>
           </div>
           <div>
-            <img class="ui-icon" src="../static/assets/icons/clipboard-check-green.svg" width="24" height="24" alt="" aria-hidden="true">
+            <img class="ui-icon" src="/technical-replays/static/assets/icons/clipboard-check-green.svg" width="24" height="24" alt="" aria-hidden="true">
             <h3>Weighted evaluation</h3>
             <p>WRMSE is the square root of the weighted mean of squared errors. In each profile, three predefined key months have a weight of 2 and the others have a weight of 1.</p>
           </div>
@@ -213,7 +215,8 @@
       <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
       <p class="lab-boundary">The series, input drivers and test scores shown here are synthetic. The paper describes the original study.</p>
     </section>
+
   </main>
-  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#air-france-klm">Public case ↗</a></footer>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="https://insightfully.it/en/projects/#air-france-klm">Insightfully ↗</a></footer>
 </body>
 </html>

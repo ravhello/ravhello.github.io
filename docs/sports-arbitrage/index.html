@@ -3,346 +3,563 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sports betting arbitrage | Riccardo Ravello</title>
-  <meta name="description" content="A sports arbitrage project in one simulated match, plus how the same data collection workflow can help a business compare prices.">
+  <title>Matching market quotes · Riccardo Ravello</title>
+  <meta name="description" content="Collect simulated listings, match aliases to the same event, compare equivalent outcomes and examine a quote update.">
   <link rel="canonical" href="https://ravhello.github.io/sports-arbitrage/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sports betting arbitrage · Interactive explainer">
-  <meta property="og:description" content="One match, two betting sites. See how 100 units returned 105 in either outcome in this simulated match.">
-  <meta property="og:url" content="https://ravhello.github.io/sports-arbitrage/">
+  <meta property="og:title" content="Matching market quotes · Technical replay">
+  <meta property="og:description" content="Collect simulated listings, match aliases to the same event, compare equivalent outcomes and examine a quote update.">
   <meta property="og:image" content="https://ravhello.github.io/sports-arbitrage/media/cover.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sports betting arbitrage. Two prices for one match and both outcomes covered.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./demo.css">
-  <link rel="stylesheet" href="./story.css">
-  <link rel="stylesheet" href="./case.css">
-  <script src="./story.js?v=case-2" defer></script>
+  <link rel="stylesheet" href="/technical-replays/replays.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-timeline.css">
+  <link rel="stylesheet" href="/technical-replays/static/archive-market.css">
+  <script defer src="/technical-replays/quote-matching/strings.js"></script>
+  <script defer src="/technical-replays/static/project-viewport.js"></script>
+  <script defer src="/technical-replays/static/archive-market.js"></script>
+  <script defer src="/technical-replays/live-state.js"></script>
+  <script defer src="/technical-replays/inspector.js"></script>
 </head>
-<body>
-  <main class="page-shell">
-    <header class="page-top">
-      <a class="brand-link" href="https://www.linkedin.com/in/riccardo-ravello/">
-        <span class="brand-mark" aria-hidden="true">RR</span><strong>Riccardo Ravello</strong>
-      </a>
-      <span class="project-label">Independent project · 2019–2021</span>
+<body class="technical-page" data-case="quote-matching">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://insightfully.it/en/projects/#analisi-quote">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Entity resolution and market data</p>
+      <h1>Matching market quotes</h1>
+      <p>Collect simulated listings, match aliases to the same event, compare equivalent outcomes and examine a quote update.</p>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a><a href="#worked-example">Worked quote calculation ↗</a></div>
     </header>
-
-    <section class="hero case-opening" aria-labelledby="page-title">
-      <div class="opening-copy">
-        <p class="case-kicker">Sports betting arbitrage</p>
-        <h1 id="page-title">Same return.<br><em>Either winner.</em></h1>
-        <p class="hero-copy">Two betting sites priced the same match differently.</p>
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
+<figure class="market-lab" data-market-demo>
+      <figcaption class="market-caption">Sports betting · Simulation</figcaption>
+      <div class="market-controls" data-market-controls hidden aria-label="Odds demo controls">
+        <button type="button" data-market-step="0">Scraping</button><button type="button" data-market-step="1">Match data</button><button type="button" data-market-step="2">Match</button><button type="button" data-market-step="3">Gap</button><button type="button" data-market-step="4">Bets</button><button type="button" data-market-step="5">Correction</button>
+        <button type="button" class="market-replay" data-market-replay>
+          <span data-market-play-label>Play the odds demo</span>
+        </button>
       </div>
+      <div class="market-story">
+        <div class="market-message" data-market-message="3" data-market-range="3:3">
+          <div class="market-inner"><h5>Two sites, two best odds</h5></div>
+        </div>
+        <div class="market-message" data-market-message="4" data-market-range="4:4">
+          <div class="market-inner"><h5>Two bets, two outcomes</h5></div>
+        </div>
+        <div class="market-message" data-market-message="5" data-market-range="4:5">
+          <div class="market-inner"><h5 class="market-alert-origin"><span class="market-delivery-icon" data-market-alert-sender aria-hidden="true"></span>Insightfully flags the gap</h5></div>
+        </div></div>
 
-      <div class="instant-result" data-arb-preview data-winner="blue">
-        <div class="instant-top">
-          <p>Simulated match</p>
-          <div class="instant-pick" role="group" aria-label="Choose who wins the simulated match" data-arb-preview-controls hidden>
-            <button type="button" class="instant-blue" data-arb-choose="blue" aria-pressed="true">Blue wins</button>
-            <button type="button" class="instant-orange" data-arb-choose="orange" aria-pressed="false">Orange wins</button>
-          </div>
-        </div>
-
-        <dl class="instant-totals" aria-label="Result either way, in units">
-          <div><dt>Staked</dt><dd>100</dd></div>
-          <div><dt>Returned</dt><dd>105</dd></div>
-          <div><dt>Simulated profit</dt><dd>+5</dd></div>
-        </dl>
-
-        <div class="instant-tickets">
-          <div class="instant-ticket instant-blue">
-            <div class="instant-ticket-name"><strong>Blue</strong><span>Site A · 50 units</span></div>
-            <div class="instant-ticket-return"><strong data-pays-if="blue">105</strong><strong data-pays-if="orange">0</strong><span>returned</span></div>
-          </div>
-          <div class="instant-ticket instant-orange">
-            <div class="instant-ticket-name"><strong>Orange</strong><span>Site B · 50 units</span></div>
-            <div class="instant-ticket-return"><strong data-pays-if="orange">105</strong><strong data-pays-if="blue">0</strong><span>returned</span></div>
-          </div>
-        </div>
-
-        <p class="instant-note">Both bets accepted. Only the winner pays.</p>
-        <p class="sr-only" data-arb-preview-live aria-live="polite" aria-atomic="true"></p>
-        <noscript><p class="instant-note">With Orange as the winner, Site B pays 105 and Site A pays 0.</p></noscript>
-      </div>
-      <a class="case-play" href="#demo" data-arb-start data-arb-preview-controls hidden>See how it works <span aria-hidden="true">↓</span></a>
-    </section>
-
-    <section class="story-board" id="demo" tabindex="-1" data-arb-story aria-label="Sports betting arbitrage demonstration">
-      <header class="story-toolbar">
-        <p class="board-caption">Simulated match <span>·</span> One winner</p>
-        <div class="board-controls" data-arb-controls hidden>
-          <button type="button" data-arb-prev aria-label="Previous chapter">←</button>
-          <button type="button" data-arb-play><span data-arb-play-text>Play demo</span></button>
-          <button type="button" data-arb-next aria-label="Next chapter">→</button>
-          <progress data-arb-progress max="1" value="0" aria-label="Demo progress"></progress>
-        </div>
-      </header>
-      <nav class="story-chapters stepper" data-arb-controls hidden aria-label="Demo chapters">
-        <button type="button" data-arb-beat="0">The match</button>
-        <button type="button" data-arb-beat="1">The gap</button>
-        <button type="button" data-arb-beat="2">Both bets</button>
-        <button type="button" data-arb-beat="3">Odds change</button>
-        <button type="button" data-arb-beat="4">Payout</button>
-      </nav>
-
-      <div class="story-narration">
-        <div class="story-beat" data-arb-reveal="0:0">
-          <div class="reveal-content">
-            <h2>One match, two possible winners</h2>
-            <p>Blue or Orange. One winning bet.</p>
-          </div>
-        </div>
-        <div class="story-beat" data-arb-reveal="1:1">
-          <div class="reveal-content">
-            <h2>Different sites, different odds</h2>
-            <p>Site A pays more on Blue. Site B pays more on Orange.</p>
-          </div>
-        </div>
-        <div class="story-beat" data-arb-reveal="2:2">
-          <div class="reveal-content">
-            <h2>100 units, split across two bets</h2>
-            <p>The replay uses fictional allocations. Each bet gets 50 units.</p>
-          </div>
-        </div>
-        <div class="story-beat" data-arb-reveal="3:3">
-          <div class="reveal-content">
-            <h2>The odds drop after acceptance</h2>
-            <p>Site B drops from 2.10 to 1.90. The accepted bets keep 2.10.</p>
-          </div>
-        </div>
-        <div class="story-beat" data-arb-reveal="4:4">
-          <div class="reveal-content">
-            <h2>Only the winning bet pays</h2>
-            <p>50 × 2.10 = 105 units. The other bet returns zero.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="court-intro" data-arb-reveal="0:0">
-        <div class="reveal-content">
-          <div class="court-visual" aria-label="Fictional tennis match between Blue and Orange">
-            <div class="court-net" aria-hidden="true"></div>
-            <div class="player-chip lane-a">
-              <span aria-hidden="true"></span><strong>Blue</strong><span>Can win the match</span>
-            </div>
-            <div class="player-chip lane-b">
-              <span aria-hidden="true"></span><strong>Orange</strong><span>Can win the match</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="shared-stage" data-arb-reveal="1:4">
-        <div class="reveal-content story-stage">
-          <div class="arena-header">
-            <div class="arena-match"><strong>Blue vs. Orange</strong><span>Same match</span></div>
-            <div class="crew-lead-reveal" data-arb-crew data-arb-reveal="2:2">
-              <div class="reveal-content">
-                <figure class="crew-lead">
-                  <img class="cutout" src="./media/riccardo-cutout.png" alt="" width="112" height="112">
-                  <figcaption><strong>Riccardo Ravello</strong><small>Matches the two bets</small></figcaption>
-                </figure>
+      <section class="market-reveal" data-market-scanner data-market-range="0:1" aria-labelledby="market-scan-title">
+        <div class="market-inner market-scanner">
+          <div class="market-scan-panel" data-market-range="0:0">
+            <div class="market-inner">
+              <div class="market-scan-head">
+                <h5 id="market-scan-title">Collecting odds</h5>
+                <p>6 simulated sites</p>
               </div>
+              <ol class="market-scan-sources" role="list">
+            <li class="market-scan-source" data-market-scan-source="a" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site A</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="viola-elena">
+                <span class="market-scan-event-label">Viola vs Elena</span><strong class="market-scan-odds" data-market-scan-quote="viola" data-market-scan-value="1.80">1.80</strong><strong class="market-scan-odds" data-market-scan-quote="elena" data-market-scan-value="1.98">1.98</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="marta-sofia">
+                <span class="market-scan-event-label">Marta vs Sofia</span><strong class="market-scan-odds" data-market-scan-quote="marta" data-market-scan-value="2.10">2.10</strong><strong class="market-scan-odds" data-market-scan-quote="sofia" data-market-scan-value="1.75">1.75</strong>
+              </div>
+              </div>
+            </li>
+            <li class="market-scan-source" data-market-scan-source="b" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site B</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="bea-giada">
+                <span class="market-scan-event-label">Bea / Giada</span><strong class="market-scan-odds" data-market-scan-quote="bea" data-market-scan-value="1.87">1.87</strong><strong class="market-scan-odds" data-market-scan-quote="giada" data-market-scan-value="1.92">1.92</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="marta-sofia">
+                <span class="market-scan-event-label">Sofia / Marta</span><strong class="market-scan-odds" data-market-scan-quote="sofia" data-market-scan-value="2.20">2.20</strong><strong class="market-scan-odds" data-market-scan-quote="marta" data-market-scan-value="1.65">1.65</strong>
+              </div>
+              </div>
+            </li>
+            <li class="market-scan-source" data-market-scan-source="c" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site C</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="nina-lea">
+                <span class="market-scan-event-label">Lea / Nina</span><strong class="market-scan-odds" data-market-scan-quote="lea" data-market-scan-value="2.08">2.08</strong><strong class="market-scan-odds" data-market-scan-quote="nina" data-market-scan-value="1.68">1.68</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="viola-elena">
+                <span class="market-scan-event-label">Elena · Viola</span><strong class="market-scan-odds" data-market-scan-quote="elena" data-market-scan-value="1.88">1.88</strong><strong class="market-scan-odds" data-market-scan-quote="viola" data-market-scan-value="1.90">1.90</strong>
+              </div>
+              </div>
+            </li>
+            <li class="market-scan-source" data-market-scan-source="d" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site D</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="bea-giada">
+                <span class="market-scan-event-label">Giada vs Bea</span><strong class="market-scan-odds" data-market-scan-quote="giada" data-market-scan-value="1.85">1.85</strong><strong class="market-scan-odds" data-market-scan-quote="bea" data-market-scan-value="1.96">1.96</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="nina-lea">
+                <span class="market-scan-event-label">Nina vs Lea</span><strong class="market-scan-odds" data-market-scan-quote="nina" data-market-scan-value="1.77">1.77</strong><strong class="market-scan-odds" data-market-scan-quote="lea" data-market-scan-value="1.99">1.99</strong>
+              </div>
+              </div>
+            </li>
+            <li class="market-scan-source" data-market-scan-source="e" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site E</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="marta-sofia">
+                <span class="market-scan-event-label">Sofia · Marta</span><strong class="market-scan-odds" data-market-scan-quote="sofia" data-market-scan-value="1.89">1.89</strong><strong class="market-scan-odds" data-market-scan-quote="marta" data-market-scan-value="1.93">1.93</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="viola-elena">
+                <span class="market-scan-event-label">V. / Elena</span><strong class="market-scan-odds" data-market-scan-quote="viola" data-market-scan-value="1.86">1.86</strong><strong class="market-scan-odds" data-market-scan-quote="elena" data-market-scan-value="1.94">1.94</strong>
+              </div>
+              </div>
+            </li>
+            <li class="market-scan-source" data-market-scan-source="f" data-market-scan-state="stored">
+              <div class="market-scan-source-head">
+                <strong>Site F</strong><span class="market-scan-status" data-market-scan-status>Stored</span>
+              </div>
+              <div class="market-scan-quotes" data-market-scan-quotes>
+              <div class="market-scan-event" data-market-scan-event="nina-lea">
+                <span class="market-scan-event-label">Lea – Nina</span><strong class="market-scan-odds" data-market-scan-quote="lea" data-market-scan-value="2.03">2.03</strong><strong class="market-scan-odds" data-market-scan-quote="nina" data-market-scan-value="1.74">1.74</strong>
+              </div>
+              <div class="market-scan-event" data-market-scan-event="bea-giada">
+                <span class="market-scan-event-label">Giada · Bea</span><strong class="market-scan-odds" data-market-scan-quote="giada" data-market-scan-value="1.95">1.95</strong><strong class="market-scan-odds" data-market-scan-quote="bea" data-market-scan-value="1.88">1.88</strong>
+              </div>
+              </div>
+            </li>
+              </ol>
             </div>
           </div>
-
-          <div class="market-grid">
-            <div class="persistent-lane lane-card lane-a">
-              <div class="lane-top"><strong>Site A</strong><span>Blue</span></div>
-              <div class="quote-panel" data-arb-reveal="1:3">
-                <div class="reveal-content">
-                  <div class="quote-row quote-row--selected"><span>Blue wins</span><strong>2.10</strong></div>
-                  <div class="other-quote" data-arb-reveal="1:1"><div class="reveal-content quote-row"><span>Orange wins</span><strong>1.78</strong></div></div>
-                </div>
-              </div>
-              <div class="crew-area" data-arb-crew data-arb-reveal="2:2">
-                <div class="reveal-content">
-                  <div class="crew-cards">
-                    <div class="crew-person">
-                      <img class="cutout" src="./media/christian-cutout.png" alt="" width="112" height="112">
-                      <strong>Christian <span class="crew-surname">Raimondi</span></strong><span class="crew-chip" data-arb-stake="25" data-arb-side="blue">25<span class="crew-unit"> units</span></span>
-                    </div>
-                    <div class="crew-person">
-                      <img class="cutout" src="./media/paolo-cutout.png" alt="" width="112" height="112">
-                      <strong>Paolo <span class="crew-surname">Rinaldi</span></strong><span class="crew-chip" data-arb-stake="25" data-arb-side="blue">25<span class="crew-unit"> units</span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="ticket-line" data-arb-reveal="2:4">
-                <div class="reveal-content">
-                  <span class="ticket-pending">Allocating <strong><span data-arb-total="blue">0</span> / 50</strong> units</span>
-                  <span class="ticket-accepted"><strong>Accepted</strong> · 50 units at 2.10</span>
-                </div>
-              </div>
-              <div class="payout-line" data-arb-reveal="4:4">
-                <div class="reveal-content">
-                  <span class="payout-if">If Blue wins</span>
-                  <span class="payout-winner">Winning ticket</span>
-                  <span class="payout-loser">Losing ticket</span>
-                  <strong class="payout-win">105 units</strong>
-                  <strong class="payout-loss">0 units</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="persistent-lane lane-card lane-b">
-              <div class="lane-top"><strong>Site B</strong><span>Orange</span></div>
-              <div class="quote-panel" data-arb-reveal="1:3">
-                <div class="reveal-content">
-                  <div class="quote-row quote-row--selected">
-                    <span>Orange wins</span><strong class="live-odds"><span class="odds-before">2.10</span><span class="odds-after">1.90</span></strong>
-                  </div>
-                  <div class="other-quote" data-arb-reveal="1:1"><div class="reveal-content quote-row"><span>Blue wins</span><strong>1.77</strong></div></div>
-                </div>
-              </div>
-              <div class="crew-area" data-arb-crew data-arb-reveal="2:2">
-                <div class="reveal-content">
-                  <div class="crew-cards">
-                    <div class="crew-person">
-                      <img class="cutout" src="./media/edoardo-cutout.png" alt="" width="112" height="112">
-                      <strong>Edoardo <span class="crew-surname">Carnevale</span></strong><span class="crew-chip" data-arb-stake="20" data-arb-side="orange">20<span class="crew-unit"> units</span></span>
-                    </div>
-                    <div class="crew-person">
-                      <img class="cutout" src="./media/marco-cutout.png" alt="" width="112" height="112">
-                      <strong>Marco <span class="crew-surname">Piacentini</span></strong><span class="crew-chip" data-arb-stake="20" data-arb-side="orange">20<span class="crew-unit"> units</span></span>
-                    </div>
-                    <div class="crew-person">
-                      <img class="cutout" src="./media/enrique-cutout.png" alt="" width="112" height="112">
-                      <strong>Enrique <span class="crew-surname">Scarano</span></strong><span class="crew-chip" data-arb-stake="10" data-arb-side="orange">10<span class="crew-unit"> units</span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="ticket-line" data-arb-reveal="2:4">
-                <div class="reveal-content">
-                  <span class="ticket-pending">Allocating <strong><span data-arb-total="orange">0</span> / 50</strong> units</span>
-                  <span class="ticket-accepted"><strong>Accepted</strong> · 50 units at 2.10</span>
-                </div>
-              </div>
-              <div class="payout-line" data-arb-reveal="4:4">
-                <div class="reveal-content">
-                  <span class="payout-if">If Orange wins</span>
-                  <span class="payout-winner">Winning ticket</span>
-                  <span class="payout-loser">Losing ticket</span>
-                  <strong class="payout-win">105 units</strong>
-                  <strong class="payout-loss">0 units</strong>
-                </div>
-              </div>
-            </div>
+          <div class="market-scan-storage">
+            <p><strong data-market-scan-stored-count>24</strong> <span>odds stored</span></p>
+            <ol class="market-scan-archive-slots" role="list"><li data-market-scan-slot="a" data-market-scan-state="stored" aria-label="Site A">Site A</li><li data-market-scan-slot="b" data-market-scan-state="stored" aria-label="Site B">Site B</li><li data-market-scan-slot="c" data-market-scan-state="stored" aria-label="Site C">Site C</li><li data-market-scan-slot="d" data-market-scan-state="stored" aria-label="Site D">Site D</li><li data-market-scan-slot="e" data-market-scan-state="stored" aria-label="Site E">Site E</li><li data-market-scan-slot="f" data-market-scan-state="stored" aria-label="Site F">Site F</li></ol>
           </div>
-
-          <div data-arb-flights aria-hidden="true"></div>
-
-          <div class="odds-key" data-arb-reveal="1:1">
-            <div class="reveal-content odds-explained">
-              <strong>What does 2.10 mean?</strong>
-              <span class="return-example"><span>1 unit staked</span><span aria-hidden="true">→</span><strong>2.10 returned if it wins</strong></span>
-              <small>The return includes the original stake.</small>
-            </div>
+          <div hidden data-market-scan-labels>
+            <span data-market-scan-copy="pending">Waiting</span>
+            <span data-market-scan-copy="scanning">Reading</span>
+            <span data-market-scan-copy="stored">Stored</span>
           </div>
+        </div>
+      </section>
+      <div class="market-match-workspace">
 
-          <div class="window-message" data-arb-reveal="3:3">
-            <div class="reveal-content window-explained">
-              <div><strong>The opportunity closes.</strong> At the new odds, a fresh 50-unit bet on Orange pays only 95 if Orange wins.</div>
-              <div class="window-math" aria-label="95 returned against 100 staked"><span>95 returned</span><strong aria-hidden="true">&lt;</strong><span>100 staked</span></div>
-              <details class="odds-detail"><summary>What if we split the stake differently?</summary><p>At the new odds, the same payout for both winners would be about 99.75 units on 100 staked.</p></details>
-            </div>
+      <div class="market-reveal" data-market-fixture-lists data-market-range="1:1">
+        <div class="market-inner market-fixture-layout">
+          <div class="market-fixture-heading">
+            <h5>Sample event feeds</h5>
+            <span class="market-fixture-tag">Scraping</span>
           </div>
+          <div class="market-fixture-sources">
+          <section class="market-fixture-source market-fixture-source-a" data-market-fixture-list="a">
+            <h6>Site A</h6>
+            <ul role="list">
+              <li class="market-fixture-event">
+                <span class="market-fixture-name">Viola vs Elena</span>
+                <time class="market-fixture-time" datetime="19:30">19:30 CET</time>
 
-          <div class="settle-panel" data-arb-reveal="4:4">
-            <div class="reveal-content">
-              <div class="winner-selector" data-arb-controls hidden role="group" aria-label="Choose a simulated winner">
-                <button type="button" data-arb-winner="blue">Blue wins</button>
-                <button type="button" data-arb-winner="orange">Orange wins</button>
-              </div>
-              <div class="return-bar" role="img" aria-label="Of the 105 units returned, 100 cover the stakes and 5 are profit">
-                <span class="return-bar-stake"></span><span class="return-bar-profit"></span>
-              </div>
-              <div class="settlement-summary">
-                <div class="settlement-stat"><span>Total staked</span><strong>100 units</strong></div>
-                <div class="settlement-stat"><span>Total returned</span><strong>105 units</strong></div>
-                <div class="settlement-stat settlement-profit"><span>Simulated profit</span><strong>+5 units</strong><small>5% of the total staked</small></div>
-              </div>
-            </div>
+              </li>
+              <li class="market-fixture-event" data-market-carry="a">
+                <span class="market-fixture-name" data-market-fixture-field="a-event">Marta vs Sofia</span>
+                <time class="market-fixture-time" datetime="20:00" data-market-fixture-field="a-time">20:00 CET</time>
+                <small class="market-fixture-type">Match winner</small>
+              </li>
+              <li class="market-fixture-event">
+                <span class="market-fixture-name">Nina vs Lea</span>
+                <time class="market-fixture-time" datetime="20:30">20:30 CET</time>
+
+              </li>
+            </ul>
+          </section>
+          <section class="market-fixture-source market-fixture-source-b" data-market-fixture-list="b">
+            <h6>Site B</h6>
+            <ul role="list">
+              <li class="market-fixture-event">
+                <span class="market-fixture-name">Bea / Giada</span>
+                <time class="market-fixture-time" datetime="18:15">18:15 UTC</time>
+
+              </li>
+              <li class="market-fixture-event" data-market-carry="b">
+                <span class="market-fixture-name" data-market-fixture-field="b-event">Sofia / Marta</span>
+                <time class="market-fixture-time" datetime="19:00" data-market-fixture-field="b-time">19:00 UTC</time>
+                <small class="market-fixture-type">Final result</small>
+              </li>
+              <li class="market-fixture-event">
+                <span class="market-fixture-name">Lara / Elisa</span>
+                <time class="market-fixture-time" datetime="19:00">19:00 UTC</time>
+
+              </li>
+            </ul>
+          </section>
           </div>
         </div>
       </div>
 
-      <p class="sr-only" data-arb-announcement aria-live="polite" aria-atomic="true"></p>
-      <div data-arb-reveal="4:4">
-        <p class="board-note reveal-content">Fictional odds and stakes. The result assumes both bets were accepted at the quoted odds and settled the same way.</p>
-      </div>
-    </section>
+      <div class="market-reveal market-opening" data-market-opening data-market-range="2:3">
+        <div class="market-inner market-intro-layout">
 
-    <div class="arb-context">
-      <section class="arb-context-section" aria-labelledby="arb-built-title">
-        <h2 id="arb-built-title">What I built</h2>
-        <p><a href="/technical-replays/quote-matching/">Replay the newer feed and event-matching walkthrough ↗</a></p>
-        <ul class="arb-build-flow">
-          <li>
-            <span class="arb-build-mark arb-build-mark-source" aria-hidden="true"></span>
-            <h3>Collect the odds</h3>
-            <p>I integrated APIs and used Power Query to standardise odds in the BetBurger workbook.</p>
+          <div class="market-court" role="group" aria-label="Simulated tennis match">
+            <span class="market-court-mark" aria-hidden="true"></span>
+            <span class="market-player market-player-blue"><span>Marta</span><strong>Marta wins</strong></span>
+            <span class="market-player market-player-orange"><span>Sofia</span><strong>Sofia wins</strong></span>
+            <span class="market-runner market-runner-blue" aria-hidden="true"><i></i></span>
+            <span class="market-runner market-runner-orange" aria-hidden="true"><i></i></span>
+            <span class="market-tennis-ball" aria-hidden="true"></span>
+          </div>
+          <div class="market-forecast-head">
+            <span>Estimated win chance</span><span aria-hidden="true">→</span><span>Offered odds</span>
+          </div>
+          <div class="market-forecasts">
+
+        <div class="market-forecast market-forecast-a" data-market-forecast="a">
+          <strong>Site A</strong>
+          <ul role="list">
+          <li class="market-forecast-marta">
+            <strong>Marta</strong>
+            <span class="market-forecast-estimate">
+              <meter min="0" max="100" value="45" aria-hidden="true"></meter>
+              <span>45%</span>
+            </span>
+            <strong class="market-forecast-odds">2.10</strong>
           </li>
-          <li>
-            <span class="arb-build-mark arb-build-mark-compare" aria-hidden="true"></span>
-            <h3>Compare and calculate</h3>
-            <p>I compared odds, calculated stakes and tracked balances and results.</p>
+          <li class="market-forecast-sofia">
+            <strong>Sofia</strong>
+            <span class="market-forecast-estimate">
+              <meter min="0" max="100" value="55" aria-hidden="true"></meter>
+              <span>55%</span>
+            </span>
+            <strong class="market-forecast-odds">1.75</strong>
           </li>
-          <li>
-            <span class="arb-build-mark arb-build-mark-review" aria-hidden="true"></span>
-            <h3>Coordinate the team</h3>
-            <p>I led the team. We reviewed the numbers before making each decision.</p>
+          </ul>
+        </div>
+
+        <div class="market-forecast market-forecast-b" data-market-forecast="b">
+          <strong>Site B</strong>
+          <ul role="list">
+          <li class="market-forecast-marta">
+            <strong>Marta</strong>
+            <span class="market-forecast-estimate">
+              <meter min="0" max="100" value="57" aria-hidden="true"></meter>
+              <span>57%</span>
+            </span>
+            <strong class="market-forecast-odds">1.65</strong>
+          </li>
+          <li class="market-forecast-sofia">
+            <strong>Sofia</strong>
+            <span class="market-forecast-estimate">
+              <meter min="0" max="100" value="43" aria-hidden="true"></meter>
+              <span>43%</span>
+            </span>
+            <strong class="market-forecast-odds">2.20</strong>
+          </li>
+          </ul>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-catalogue market-reveal" data-market-catalogue data-market-range="1:3" data-market-except="2">
+        <div class="market-inner">
+          <div class="market-catalogue-head">
+            <h5>
+              <span class="market-catalogue-label-matches">Matched games</span>
+              <span class="market-catalogue-label-scarts">Positive margins</span>
+            </h5>
+            <strong data-market-catalogue-matched>4</strong>
+            <strong data-market-catalogue-signals>1 / 4</strong>
+          </div>
+          <ol class="market-catalogue-grid" role="list">
+          <li class="market-catalogue-fixture" data-market-catalogue-match="0" data-market-event-id="nina-lea" data-market-match-result="regular" data-market-matched="true" data-market-checked="true">
+            <span class="market-catalogue-event">Nina – Lea</span>
+            <span class="market-catalogue-sources"><span data-market-group-source="c" title="Site C"><span class="market-catalogue-source-symbol">C</span><span class="market-catalogue-source-name">Site C</span></span><span data-market-group-source="d" title="Site D"><span class="market-catalogue-source-symbol">D</span><span class="market-catalogue-source-name">Site D</span></span><span data-market-group-source="f" title="Site F"><span class="market-catalogue-source-symbol">F</span><span class="market-catalogue-source-name">Site F</span></span></span>
+            <strong class="market-catalogue-result">−4.37%</strong>
+          </li>
+          <li class="market-catalogue-fixture" data-market-catalogue-match="1" data-market-event-id="viola-elena" data-market-match-result="regular" data-market-matched="true" data-market-checked="true">
+            <span class="market-catalogue-event">Viola – Elena</span>
+            <span class="market-catalogue-sources"><span data-market-group-source="a" title="Site A"><span class="market-catalogue-source-symbol">A</span><span class="market-catalogue-source-name">Site A</span></span><span data-market-group-source="c" title="Site C"><span class="market-catalogue-source-symbol">C</span><span class="market-catalogue-source-name">Site C</span></span><span data-market-group-source="e" title="Site E"><span class="market-catalogue-source-symbol">E</span><span class="market-catalogue-source-name">Site E</span></span></span>
+            <strong class="market-catalogue-result">−3.04%</strong>
+          </li>
+          <li class="market-catalogue-fixture" data-market-catalogue-match="2" data-market-event-id="bea-giada" data-market-match-result="regular" data-market-matched="true" data-market-checked="true">
+            <span class="market-catalogue-event">Bea – Giada</span>
+            <span class="market-catalogue-sources"><span data-market-group-source="b" title="Site B"><span class="market-catalogue-source-symbol">B</span><span class="market-catalogue-source-name">Site B</span></span><span data-market-group-source="d" title="Site D"><span class="market-catalogue-source-symbol">D</span><span class="market-catalogue-source-name">Site D</span></span><span data-market-group-source="f" title="Site F"><span class="market-catalogue-source-symbol">F</span><span class="market-catalogue-source-name">Site F</span></span></span>
+            <strong class="market-catalogue-result">−2.25%</strong>
+          </li>
+          <li class="market-catalogue-fixture" data-market-catalogue-match="3" data-market-event-id="marta-sofia" data-market-match-result="signal" data-market-matched="true" data-market-checked="true">
+            <span class="market-catalogue-event"><span class="market-catalogue-player-blue">Marta</span> <span class="market-catalogue-player-separator">–</span> <span class="market-catalogue-player-orange">Sofia</span></span>
+            <span class="market-catalogue-sources"><span data-market-group-source="a" title="Site A"><span class="market-catalogue-source-symbol">A</span><span class="market-catalogue-source-name">Site A</span></span><span data-market-group-source="b" title="Site B"><span class="market-catalogue-source-symbol">B</span><span class="market-catalogue-source-name">Site B</span></span><span data-market-group-source="e" title="Site E"><span class="market-catalogue-source-symbol">E</span><span class="market-catalogue-source-name">Site E</span></span></span>
+            <strong class="market-catalogue-result">+7.44%</strong>
+          </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="market-intro" data-market-intro data-market-range="4:4" data-market-intro-phase="bets">
+        <div class="market-inner market-intro-layout">
+
+          <div class="market-court" role="group" aria-label="Simulated tennis match">
+            <span class="market-court-mark" aria-hidden="true"></span>
+            <span class="market-player market-player-blue"><span>Marta</span><strong>Marta wins</strong></span>
+            <span class="market-player market-player-orange"><span>Sofia</span><strong>Sofia wins</strong></span>
+            <span class="market-runner market-runner-blue" aria-hidden="true"><i></i></span>
+            <span class="market-runner market-runner-orange" aria-hidden="true"><i></i></span>
+            <span class="market-tennis-ball" aria-hidden="true"></span>
+          </div>
+          <div class="market-ticket-track">
+            <div class="market-pot"><span>Riccardo · Total staked</span> <strong>€100</strong></div>
+            <div class="market-tickets">
+            <div class="market-ticket" data-market-ticket="blue">
+              <span class="market-ticket-label">Bet A</span>
+              <strong class="market-ticket-stake">€51.16</strong>
+              <span class="market-ticket-paid">
+                <strong class="market-ticket-win">€107.44</strong>
+                <strong class="market-ticket-lose">€0</strong><small>Returned</small>
+              </span>
+            </div>
+            <div class="market-ticket" data-market-ticket="orange">
+              <span class="market-ticket-label">Bet B</span>
+              <strong class="market-ticket-stake">€48.84</strong>
+              <span class="market-ticket-paid">
+                <strong class="market-ticket-win">€107.45</strong>
+                <strong class="market-ticket-lose">€0</strong><small>Returned</small>
+              </span>
+            </div>
+            </div>
+            <div class="market-intro-chips" aria-hidden="true">
+              <span class="market-intro-chip-blue">€51.16</span>
+              <span class="market-intro-chip-orange">€48.84</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-reveal" data-market-range="4:4">
+        <div class="market-inner">
+          <div class="market-outcome">
+        <ul class="market-outcomes" role="list" aria-label="The two possible match outcomes">
+          <li class="market-outcome-a">
+            <strong>Marta wins</strong>
+            <span>Source A <span aria-hidden="true">·</span> <span>€51.16</span> × <span data-market-outcome-odds="a">2.10</span></span>
+            <strong class="market-outcome-value">€107.44</strong>
+          </li>
+          <li class="market-outcome-b">
+            <strong>Sofia wins</strong>
+            <span>Source B <span aria-hidden="true">·</span> <span>€48.84</span> × <span data-market-outcome-odds="b">2.20</span></span>
+            <strong class="market-outcome-value">€107.45</strong>
           </li>
         </ul>
-      </section>
+        <div class="market-outcome-total">
+          <span>Minimum return</span>
+          <strong><span>€107.44</span> <small>on €100 staked</small></strong>
+          <span class="market-outcome-profit">+<span>€7.44</span></span>
+        </div>
+      </div>
+      <p class="market-outcome-note">Both bets must be accepted at the displayed odds. Before costs.</p>
+        </div>
+      </div>
 
-      <section class="arb-context-section" aria-labelledby="arb-retail-title">
-        <h2 id="arb-retail-title">Turn web prices into alerts</h2>
-        <figure class="arb-retail">
-          <figcaption class="arb-retail-heading">
-            <span>Example · tracking the same product across two stores</span>
-            <span class="arb-retail-sku">SKU KTL-01</span>
-          </figcaption>
-          <div class="arb-retail-flow">
-            <div class="arb-retail-stage">
-              <h3>Store listings</h3>
-              <div class="arb-retail-sources">
-                <div><span>Store A</span><strong>€89</strong></div>
-                <div><span>Store B</span><strong>€99</strong></div>
-              </div>
+    <section class="market-ops market-reveal" data-market-range="5:5" aria-labelledby="market-ops-title">
+      <div class="market-inner">
+        <div class="market-ops-panel">
+          <div class="market-ops-heading">
+            <h5 id="market-ops-title">Site B · Odds team<span class="market-delivery-icon" data-market-alert-inbox aria-hidden="true"></span></h5>
+            <p class="market-ops-match"><span>Marta</span><span>–</span><span>Sofia</span></p>
+          </div>
+          <dl class="market-ops-values">
+            <div class="market-ops-quote">
+              <dt>Sofia’s odds</dt>
+              <dd>
+                <span class="market-ops-before">2.20</span><span class="market-delivery-icon" data-market-alert-quote aria-hidden="true"></span>
+                <span class="market-ops-updated"><span class="market-ops-arrow">→</span><strong>1.90</strong></span>
+              </dd>
             </div>
-            <span class="arb-retail-arrow" aria-hidden="true">→</span>
-            <div class="arb-retail-stage">
-              <h3>One comparison sheet</h3>
-              <table>
-                <caption class="sr-only">Fictional prices for one SKU, including delivery</caption>
-                <thead><tr><th scope="col">Store</th><th scope="col">Previous</th><th scope="col">Today</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">A</th><td>€99</td><td>€89</td></tr>
-                  <tr><th scope="row">B</th><td>€99</td><td>€99</td></tr>
-                </tbody>
-              </table>
+            <div>
+              <dt>Theoretical arbitrage margin</dt>
+              <dd>
+                <span class="market-ops-previous-margin">+7.44%</span>
+                <span class="market-ops-corrected"><span class="market-ops-arrow">→</span><strong>−0.25%</strong></span>
+              </dd>
+              <dd class="market-ops-return market-ops-corrected"><span>Theoretical return per €100 staked</span><strong>€99.75</strong></dd>
             </div>
-            <span class="arb-retail-arrow" aria-hidden="true">→</span>
-            <div class="arb-retail-stage arb-retail-review">
-              <h3>Price change flagged</h3>
-              <strong class="arb-retail-delta">−€10</strong>
-              <p>Store A cut its price. The pricing team can review its price.</p>
+          </dl>
+          <div class="market-ops-notices">
+            <div class="market-ops-pending market-ops-notice">
+              <strong data-market-ops-received-label>Alert received</strong>
+              <strong data-market-ops-review-label>Reviewing odds</strong>
+            </div>
+            <div class="market-ops-corrected market-ops-notice">
+              <strong>Odds corrected · Gap closed</strong>
+              <p>The new odds apply to subsequent bets.</p>
             </div>
           </div>
-          <p class="arb-retail-note">Official feeds or permitted scraping supply the data. Fictional prices include delivery.</p>
-        </figure>
-      </section>
+        </div>
+      </div>
+    </section>
 
-      <section class="arb-context-credits" aria-labelledby="arb-credits-title">
-        <h2 id="arb-credits-title">Project team</h2>
-        <p>Riccardo Ravello led the project. Teammates included Christian Raimondi, Paolo Rinaldi, Edoardo Carnevale, Marco Piacentini and Enrique Scarano.</p>
-      </section>
+      <div class="market-reveal market-match-workbench" data-market-range="1:5" data-market-except="2,4">
+        <div class="market-inner market-workbench">
+        <div class="market-feeds">
+          <div class="market-inner">
+
+    <section class="market-feed market-feed-a">
+      <header class="market-source"><strong>Source A</strong></header>
+      <p class="market-feed-event"><strong data-market-from="a-event">Marta vs Sofia</strong></p>
+      <p class="market-feed-time"><span data-market-from="a-time">20:00 CET</span></p>
+      <p class="market-feed-market">Match winner</p>
+      <p class="market-feed-price">
+        <span>Marta wins</span>
+        <strong class="market-feed-price-base" data-market-from="a-price">2.10</strong>
+
+      </p>
+    </section>
+
+    <section class="market-feed market-feed-b">
+      <header class="market-source"><strong>Source B</strong></header>
+      <p class="market-feed-event"><strong data-market-from="b-event">Sofia / Marta</strong></p>
+      <p class="market-feed-time"><span data-market-from="b-time">19:00 UTC</span></p>
+      <p class="market-feed-market">Final result</p>
+      <p class="market-feed-price">
+        <span>Sofia wins</span>
+        <strong class="market-feed-price-base" data-market-from="b-price">2.20</strong>
+
+        <span class="market-feed-price-latest" data-market-update-from>
+          <small>New odds</small> <strong data-market-update-value>1.90</strong>
+        </span>
+      </p>
+    </section>
+          </div>
+        </div>
+        <div class="market-flow" aria-hidden="true"></div>
+        <div class="market-table-shell">
+          <table class="market-table">
+            <thead>
+              <tr><th scope="col">Aligned data</th><th scope="col" class="market-column-a">Source A</th><th scope="col" class="market-column-b">Source B</th></tr>
+            </thead>
+            <tbody>
+              <tr class="market-event-row">
+                <th scope="row">Players</th>
+                <td class="market-cell market-column-a"><span class="market-cell-value" data-market-to="a-event">Marta – Sofia</span></td>
+                <td class="market-cell market-column-b"><span class="market-cell-value" data-market-to="b-event">Marta – Sofia</span></td>
+              </tr>
+              <tr class="market-time-row">
+                <th scope="row">Time (UTC)</th>
+                <td class="market-cell market-column-a"><span class="market-cell-value" data-market-to="a-time">19:00 UTC</span></td>
+                <td class="market-cell market-column-b"><span class="market-cell-value" data-market-to="b-time">19:00 UTC</span></td>
+              </tr>
+              <tr class="market-odds-row">
+                <th scope="row">Selected odds</th>
+                <td class="market-cell market-column-a">
+                  <div class="market-cell-value" data-market-to="a-price">
+                    <strong class="market-price-original" data-market-packet-value>2.10</strong>
+                    <small>Marta wins</small>
+                  </div>
+                </td>
+                <td class="market-cell market-column-b">
+                  <div class="market-cell-value" data-market-to="b-price">
+                    <div class="market-price">
+                      <strong class="market-price-original" data-market-packet-value>2.20</strong>
+                      <span class="market-price-updated" data-market-update-to>
+                        <span aria-hidden="true">→</span>
+                        <strong>1.90</strong>
+                      </span>
+                    </div>
+                    <small>Sofia wins</small>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="market-match market-reveal" data-market-range="1:1">
+          <div class="market-inner">
+            <div class="market-match-head"><strong>One match</strong></div>
+            <ul class="market-match-checks">
+              <li>Same players</li>
+              <li>Same start time</li>
+              <li>Same market</li>
+            </ul>
+          </div>
+        </div>
+        <div class="market-signal market-reveal" data-market-range="3:5">
+          <div class="market-inner">
+
+    <div class="market-signal-open">
+      <div class="market-signal-label"><strong>Signal active</strong><small>Theoretical margin</small></div>
+      <strong class="market-margin">+7.44%</strong>
+      <p class="market-plain"><span>Theoretical return per €100 staked</span> <strong>€107.44</strong></p>
     </div>
+
+    <div class="market-signal-closed">
+      <div class="market-signal-label"><strong>Signal expired</strong><small>Theoretical margin</small></div>
+      <strong class="market-margin">−0.25%</strong>
+      <p class="market-plain"><span>Theoretical return per €100 staked</span> <strong>€99.75</strong></p>
+    </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+      <div data-market-flights aria-hidden="true"></div>
+      <div data-market-labels hidden>
+        <span data-market-label="matched">Both records describe the same match.</span>
+        <span data-market-label="play">Play the odds demo</span>
+        <span data-market-label="pause">Pause</span>
+        <span data-market-label="replay">Replay comparison</span>
+        <span data-market-label="introBlue">Marta wins. Bet A returns €107.44, bet B returns zero.</span>
+        <span data-market-label="introOrange">Sofia wins. Bet B returns €107.45, bet A returns zero.</span>
+        <span data-market-label="updated">Source B’s odds fall from 2.20 to 1.90.</span>
+        <span data-market-label="recalculated">Theoretical margin: minus 0.25 percent. The signal has expired.</span>
+      </div>
+      <p class="archive-sr" data-market-announcement aria-live="polite"></p>
+    </figure>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Inspect a normalised event</h2>
+        <p>Pick an event to see the aliases grouped under a stable key. The replay compares quotes only after aligning the event and checking that the outcomes are complementary.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">Quotes, amounts and alerts are simulated. This replay and the worked calculation below use different example fixtures.</p>
+    </section>
+    <section class="lab-inspector" id="worked-example" aria-labelledby="worked-example-title">
+      <div class="lab-inspector-head">
+        <h2 id="worked-example-title">A two-outcome calculation</h2>
+        <p>Two feeds describe the same match with the names reversed. The event, start time and settlement rules have to agree before the two prices can be combined.</p>
+      </div>
+      <div class="lab-model-notes">
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <caption>Illustrated price change on a fixed 100-unit allocation</caption>
+            <thead><tr><th scope="col">Snapshot</th><th scope="col">Price A</th><th scope="col">Price B</th><th scope="col">Equal gross return</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original pair</th><td>2.10</td><td>2.10</td><td>105.00</td></tr>
+              <tr><th scope="row">After the price change</th><td>2.10</td><td>1.90</td><td>99.75</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For complementary outcomes, the common gross return is <code>total / (1 / priceA + 1 / priceB)</code>. The second row evaluates the new pair of prices. The accepted example records retain their original price.</p>
+        <h3 id="arb-built-title">Project implementation</h3>
+        <p>I integrated APIs and standardised quote feeds with Power Query in the BetBurger workbook. The workflow recorded comparisons, amounts, balances and results so the team could review decisions.</p>
+        <h3 id="arb-retail-title">The same matching rule in retail</h3>
+        <p>Match the same SKU, align delivery and tax treatment, and compare the resulting unit cost before raising an alert.</p>
+        <h3 id="arb-credits-title">Project team</h3>
+        <p>Riccardo Ravello led the project. Teammates included Christian Raimondi, Paolo Rinaldi, Edoardo Carnevale, Marco Piacentini and Enrique Scarano.</p>
+      </div>
+    </section>
+
   </main>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="https://insightfully.it/en/projects/#analisi-quote">Insightfully ↗</a></footer>
 </body>
 </html>

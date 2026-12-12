@@ -90,8 +90,7 @@
 
 .hero-button:hover { background: #e6faa6; }
 
-.home-hero :focus-visible,
-.case-studies :focus-visible {
+.home-hero :focus-visible {
   outline-color: var(--portfolio-accent);
 }
 
@@ -208,8 +207,7 @@
 
 .projects { padding-block-start: clamp(2.75rem, 7vw, 5.5rem); }
 
-.projects h2,
-.home-bottom h2 {
+.projects h2 {
   margin: 0 0 .85rem;
   font-weight: 750;
   line-height: 1.1;
@@ -371,82 +369,27 @@
   font: 500 .75rem/1.2 var(--portfolio-font);
 }
 
-.home-bottom {
+.metric-preview {
+  --metric-bg: #1a3642;
+  --metric-ink: #e9f4f8;
+  --metric-accent: #b6dcf0;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr);
-  gap: clamp(1.4rem, 4vw, 3.75rem);
-  align-items: start;
-  margin-block: clamp(3rem, 7vw, 5.5rem);
+  align-content: center;
+  gap: .32rem;
+  padding: .95rem clamp(.8rem, 2.4vw, 1.25rem);
+  color: var(--metric-ink);
+  background: radial-gradient(65% 85% at 85% 12%, #ffffff15, transparent), var(--metric-bg);
 }
-
-.home-bottom h2 { font-size: clamp(1.42rem, 2.8vw, 2.05rem); }
-
-.home-bottom ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.support-list { border-top: 1px solid var(--portfolio-line); }
-
-.support-list a,
-.case-studies a {
-  display: grid;
-  gap: .1rem 1rem;
-  border-bottom: 1px solid var(--portfolio-line);
-  padding: .85rem .2rem;
-  color: var(--portfolio-ink);
-  text-decoration: none;
-}
-
-.support-list a {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-}
-
-.support-list span,
-.case-studies span { font-size: .92rem; }
-
-.support-list span {
-  grid-column: 1;
-  color: var(--portfolio-muted);
-}
-
-.support-list b {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  color: var(--portfolio-green);
-}
-
-.support-list a:hover strong, .case-studies a:hover {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.case-studies {
-  padding: clamp(1rem, 3vw, 2.05rem);
-  border-radius: var(--portfolio-radius);
-  background: var(--portfolio-dark);
-  color: var(--portfolio-on-dark);
-}
-
-.case-studies ul { border-top: 1px solid #647c6c; }
-
-.case-studies a {
-  color: inherit;
-  border-color: #647c6c;
-  font-weight: 700;
-}
-
-.case-studies span {
-  display: flex;
-  justify-content: space-between;
-  gap: .7rem;
-  color: var(--portfolio-subtle-dark);
-  font-weight: 450;
-}
-
-.case-studies b { color: var(--portfolio-accent); }
+.metric-preview span, .metric-preview small { font-size: clamp(.69rem, 1vw, .81rem); line-height: 1.25; }
+.metric-preview span { color: var(--metric-accent); font-weight: 760; }
+.metric-preview strong { font-size: clamp(1.42rem, 3.2vw, 2.18rem); line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; }
+.metric-preview b { color: var(--metric-accent); }
+.metric-preview--report { --metric-bg: #432336; --metric-accent: #ffd2e0; }
+.metric-preview--scopone { --metric-bg: #322642; --metric-accent: #e4caf8; }
+.metric-preview--search { --metric-bg: #3b2943; --metric-accent: #e9c2ed; }
+.metric-preview--market { --metric-bg: #243941; --metric-accent: #a9e3cb; }
+.metric-preview--data { --metric-bg: #253e34; --metric-accent: #b9ead1; }
+.projects { margin-block-end: 2.5rem; }
 
 .home-footer,
 .home-footer nav {
@@ -466,7 +409,7 @@
 }
 
 @media (max-width: 625px) {
-  .home-hero, .home-bottom { grid-template-columns: minmax(0, 1fr); }
+  .home-hero { grid-template-columns: minmax(0, 1fr); }
   .hero-copy h1 { font-size: clamp(2.65rem, 10.1vw, 4.2rem); }
   .hero-copy p { margin-block: .9rem 1.15rem; }
 }

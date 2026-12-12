@@ -1,0 +1,25 @@
+    <section class="lab-inspector" id="worked-example" aria-labelledby="worked-example-title">
+      <div class="lab-inspector-head">
+        <h2 id="worked-example-title">A two-outcome calculation</h2>
+        <p>Two feeds describe the same match with the names reversed. The event, start time and settlement rules have to agree before the two prices can be combined.</p>
+      </div>
+      <div class="lab-model-notes">
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <caption>Illustrated price change on a fixed 100-unit allocation</caption>
+            <thead><tr><th scope="col">Snapshot</th><th scope="col">Price A</th><th scope="col">Price B</th><th scope="col">Equal gross return</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original pair</th><td>2.10</td><td>2.10</td><td>105.00</td></tr>
+              <tr><th scope="row">After the price change</th><td>2.10</td><td>1.90</td><td>99.75</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For complementary outcomes, the common gross return is <code>total / (1 / priceA + 1 / priceB)</code>. The second row evaluates the new pair of prices. The accepted example records retain their original price.</p>
+        <h3 id="arb-built-title">Project implementation</h3>
+        <p>I integrated APIs and standardised quote feeds with Power Query in the BetBurger workbook. The workflow recorded comparisons, amounts, balances and results so the team could review decisions.</p>
+        <h3 id="arb-retail-title">The same matching rule in retail</h3>
+        <p>Match the same SKU, align delivery and tax treatment, and compare the resulting unit cost before raising an alert.</p>
+        <h3 id="arb-credits-title">Project team</h3>
+        <p>Riccardo Ravello led the project. Teammates included Christian Raimondi, Paolo Rinaldi, Edoardo Carnevale, Marco Piacentini and Enrique Scarano.</p>
+      </div>
+    </section>

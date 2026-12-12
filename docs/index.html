@@ -17,7 +17,7 @@
   <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
   <link rel="preload" href="/assets/portfolio/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
-  <link rel="stylesheet" href="styles.css?v=technical-replays">
+  <link rel="stylesheet" href="styles.css?v=project-grid">
 </head>
 <body class="portfolio-page portfolio-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +28,6 @@
       </a>
       <nav class="portfolio-nav" aria-label="Portfolio">
         <a href="#projects">Projects</a>
-        <a href="/technical-replays/">Technical replays</a>
         <a href="https://github.com/ravhello">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -97,7 +96,7 @@
           </a>
         </li>
         <li>
-          <a class="project-card" href="/presence-bridge/" aria-labelledby="presence-title" aria-describedby="presence-description">
+          <a class="project-card" href="/presence-bridge/showcase/" aria-labelledby="presence-title" aria-describedby="presence-description">
             <div class="project-media"><img src="/assets/portfolio/presence-pair-receivers.webp" width="720" height="400" alt="Simulated iPhone pairing, three Bluetooth readings and the living room light turning on" loading="lazy" decoding="async"></div>
             <div class="project-copy">
               <p class="category">Home automation</p>
@@ -114,6 +113,71 @@
               <p class="category">Applied machine learning</p>
               <h3 id="recommendation-title">YourNextPurchase</h3>
               <p class="project-description" id="recommendation-description">Inspect how sign-up, likes, purchases and availability change the recommendations for one simulated shopper.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/technical-replays/weekly-report/" aria-labelledby="report-title" aria-describedby="report-description">
+            <div class="project-media metric-preview metric-preview--report" aria-hidden="true">
+              <span>Portfolio valuation</span><strong>€3,693 <b>→</b> €3,709</strong><small>Reconciled from three positions · simulated</small>
+            </div>
+            <div class="project-copy">
+              <p class="category">Data integration and review</p>
+              <h3 id="report-title">Weekly portfolio reporting</h3>
+              <p class="project-description" id="report-description">Reconcile closing prices, trace the evidence and inspect what reaches the reviewed report.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/technical-replays/scopone/" aria-labelledby="scopone-title" aria-describedby="scopone-description">
+            <div class="project-media metric-preview metric-preview--scopone" aria-hidden="true">
+              <span>Fixed evaluation set</span><strong>192</strong><small>Test hands · illustrated checkpoints</small>
+            </div>
+            <div class="project-copy">
+              <p class="category">Reinforcement learning</p>
+              <h3 id="scopone-title">Scopone self-play</h3>
+              <p class="project-description" id="scopone-description">Follow four agents in two teams and inspect how wins and draws are scored on the same hands.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/technical-replays/spotlight/" aria-labelledby="spotlight-title" aria-describedby="spotlight-description">
+            <div class="project-media metric-preview metric-preview--search" aria-hidden="true">
+              <span>Precision@2</span><strong>0/2 <b>→</b> 2/2</strong><small>Keywords to context · four-image fixture</small>
+            </div>
+            <div class="project-copy">
+              <p class="category">Search relevance</p>
+              <h3 id="spotlight-title">Spotlight image search</h3>
+              <p class="project-description" id="spotlight-description">Run both rankings over the same image set and inspect relevance at each cutoff.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/sports-arbitrage/" aria-labelledby="market-title" aria-describedby="market-description">
+            <div class="project-media metric-preview metric-preview--market" aria-hidden="true">
+              <span>Entity resolution</span><strong>6 sources <b>→</b> 4 events</strong><small>Simulated quote feeds</small>
+            </div>
+            <div class="project-copy">
+              <p class="category">Market data and entity resolution</p>
+              <h3 id="market-title">Market quote matching</h3>
+              <p class="project-description" id="market-description">Trace raw aliases to canonical events and compare complementary quotes.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/technical-replays/delivery-data/" aria-labelledby="data-quality-title" aria-describedby="data-quality-description">
+            <div class="project-media metric-preview metric-preview--data" aria-hidden="true">
+              <span>Weight estimation</span><strong>11.3 kg</strong><small>Random Forest MAE · four synthetic checks</small>
+            </div>
+            <div class="project-copy">
+              <p class="category">Data quality</p>
+              <h3 id="data-quality-title">Delivery data quality</h3>
+              <p class="project-description" id="data-quality-description">Normalise shipment addresses and compare validation errors across weight-estimation methods.</p>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
@@ -188,30 +252,44 @@
             </div>
           </a>
         </li>
+        <li>
+          <a class="project-card" href="/whatsapp-mcp/" aria-labelledby="whatsapp-title">
+            <div class="project-media metric-preview metric-preview--data" aria-hidden="true"><span>MCP tools</span><strong>Client <b>↔</b> server</strong><small>Local messaging bridge</small></div>
+            <div class="project-copy">
+              <p class="category">Developer tools</p><h3 id="whatsapp-title">WhatsApp MCP</h3>
+              <p class="project-description">Inspect the local MCP server and its messaging interface.</p><span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/presence-pair-build-runner/" aria-labelledby="build-runner-title">
+            <div class="project-media metric-preview metric-preview--scopone" aria-hidden="true"><span>iOS build dispatch</span><strong>Git <b>→</b> build</strong><small>Presence Pair build pipeline</small></div>
+            <div class="project-copy">
+              <p class="category">Build automation</p><h3 id="build-runner-title">Presence Pair Build Runner</h3>
+              <p class="project-description">Follow the Git-based build dispatch for the iOS app.</p><span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/awesome-codex-cli/" aria-labelledby="awesome-title">
+            <div class="project-media metric-preview metric-preview--search" aria-hidden="true"><span>Open-source contribution</span><strong>Codex CLI</strong><small>Curated tooling</small></div>
+            <div class="project-copy">
+              <p class="category">Developer tools</p><h3 id="awesome-title">Awesome Codex CLI</h3>
+              <p class="project-description">Explore the curated list and the Codex Queue contribution.</p><span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/default/" aria-labelledby="hacs-title">
+            <div class="project-media metric-preview metric-preview--data" aria-hidden="true"><span>Integration discovery</span><strong>HACS registry</strong><small>Presence Bridge entry</small></div>
+            <div class="project-copy">
+              <p class="category">Home Assistant contribution</p><h3 id="hacs-title">HACS Default Registry</h3>
+              <p class="project-description">See the registry contribution that makes Presence Bridge discoverable through HACS.</p><span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
       </ul>
     </section>
-    <div class="home-bottom">
-      <section class="support" aria-labelledby="supporting-projects-title">
-        <h2 id="supporting-projects-title">Tools &amp; contributions</h2>
-        <ul class="support-list" role="list">
-        <li><a href="/whatsapp-mcp/"><strong>WhatsApp MCP</strong><span>WhatsApp messaging through a local MCP server</span><b aria-hidden="true">↗</b></a></li>
-        <li><a href="/presence-pair-build-runner/"><strong>Presence Pair Build Runner</strong><span>Git-based build dispatch for the iOS app</span><b aria-hidden="true">↗</b></a></li>
-        <li><a href="/awesome-codex-cli/"><strong>Awesome Codex CLI</strong><span>Curated list and Codex Queue contribution</span><b aria-hidden="true">↗</b></a></li>
-        <li><a href="/default/"><strong>HACS Default Registry</strong><span>Registry contribution for Presence Bridge</span><b aria-hidden="true">↗</b></a></li>
-        </ul>
-      </section>
-      <section class="case-studies" aria-labelledby="case-studies-title">
-        <h2 id="case-studies-title">More technical replays</h2>
-        <ul role="list">
-          <li><a href="/technical-replays/weekly-report/">Weekly portfolio reporting <span>Valuations, evidence and review <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="/technical-replays/scopone/">Scopone self-play <span>Checkpoint evaluation <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="/technical-replays/spotlight/">Spotlight image search <span>Relevance at K <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="/technical-replays/quote-matching/">Market quote matching <span>Source aliases and canonical events <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="/technical-replays/delivery-data/">Delivery data quality <span>Address checks and weight estimation <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="/technical-replays/">All technical replays <span>Interactive cases and fixtures <b aria-hidden="true">↗</b></span></a></li>
-        </ul>
-      </section>
-    </div>
   </main>
   <footer class="portfolio-footer">
     <div class="frame home-footer">

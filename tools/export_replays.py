@@ -77,52 +77,82 @@ def references(text, source, static, *, stylesheet=False):
         destination = static / "assets" / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(original, destination)
-        prefix = "assets/" if stylesheet else "../static/assets/"
+        prefix = "assets/" if stylesheet else PAGES_PATH + "static/assets/"
         return prefix + name
 
     # Absolute public URLs may be references to source material rather than local media.
     return re.sub(r"(?<![a-zA-Z0-9:/.])" + ASSET.pattern, copy, text)
 
 
-def render_page(slug, case, replay):
-    css = "".join(f'\n  <link rel="stylesheet" href="../static/{name}.css">' for name in case["styles"])
-    js = "".join(f'\n  <script defer src="../static/{name}.js"></script>' for name in case["scripts"])
-    source = case.get("source")
-    resources = f'<a href="{escape(source[1])}">{escape(source[0])} ↗</a>' if source else ""
-    original = "https://insightfully.it/en/projects/#" + case["anchor"]
-    title = escape(case["title"])
-    summary = escape(case["summary"])
+def redirect_page(target, label):
+    link = escape(target)
+    title = escape(label)
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} · Technical replay</title>
+  <title>{title} · Riccardo Ravello</title>
+  <link rel="canonical" href="https://ravhello.github.io{link}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="3;url={link}">
+</head>
+<body>
+  <p>Continue to <a href="{link}">{title}</a>.</p>
+  <script src="/assets/portfolio/project-redirect.js" data-destination="{link}"></script>
+</body>
+</html>
+"""
+
+
+def render_page(slug, case, replay):
+    static = PAGES_PATH + "static/"
+    route = case.get("route", PAGES_PATH + slug + "/")
+    css = "".join(f'\n  <link rel="stylesheet" href="{static}{name}.css">' for name in case["styles"])
+    js = "".join(f'\n  <script defer src="{static}{name}.js"></script>' for name in case["scripts"])
+    source = case.get("source")
+    resources = f'<a href="{escape(source[1])}">{escape(source[0])} ↗</a>' if source else ""
+    original = "https://insightfully.it/en/projects/#" + case["anchor"]
+    title = escape(case["title"])
+    summary = escape(case["summary"])
+    notes = ""
+    cover = ""
+    if slug == "quote-matching":
+        notes = (PORTFOLIO / "tools" / "quote-matching-notes.html").read_text(encoding="utf-8")
+        cover = '\n  <meta property="og:image" content="https://ravhello.github.io/sports-arbitrage/media/cover.png">'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · Riccardo Ravello</title>
   <meta name="description" content="{summary}">
-  <link rel="canonical" href="https://ravhello.github.io{PAGES_PATH}{slug}/">
+  <link rel="canonical" href="https://ravhello.github.io{route}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title} · Technical replay">
-  <meta property="og:description" content="{summary}">
-  <link rel="stylesheet" href="../replays.css">
-  <link rel="stylesheet" href="../static/project-timeline.css">{css}
-  <script defer src="strings.js"></script>
-  <script defer src="../static/project-viewport.js"></script>{js}
-  <script defer src="../inspector.js"></script>
+  <meta property="og:description" content="{summary}">{cover}
+  <link rel="stylesheet" href="{PAGES_PATH}replays.css">
+  <link rel="stylesheet" href="{static}project-timeline.css">{css}
+  <script defer src="{PAGES_PATH}{slug}/strings.js"></script>
+  <script defer src="{static}project-viewport.js"></script>{js}
+  <script defer src="{PAGES_PATH}live-state.js"></script>
+  <script defer src="{PAGES_PATH}inspector.js"></script>
 </head>
 <body class="technical-page" data-case="{slug}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="lab-nav">
     <a class="lab-brand" href="/">Riccardo Ravello</a>
-    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="{original}">Insightfully ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="{original}">Insightfully ↗</a></nav>
   </header>
   <main class="lab-frame" id="main">
     <header class="lab-intro">
       <p class="lab-field">{escape(case["field"])}</p>
       <h1>{title}</h1>
       <p>{summary}</p>
-      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a>{resources}</div>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a>{resources}</div>
     </header>
-    <section class="lab-replays" aria-label="Interactive replay">
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
 {replay}
     </section>
     <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
@@ -134,8 +164,9 @@ def render_page(slug, case, replay):
       <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
       <p class="lab-boundary">{escape(case["boundary"])}</p>
     </section>
+{notes}
   </main>
-  <footer class="lab-footer"><a href="../">All technical replays</a><a href="{original}">Public case ↗</a></footer>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="{original}">Insightfully ↗</a></footer>
 </body>
 </html>
 """
@@ -191,8 +222,13 @@ def export(edition, release):
             "  }\n});\n"
         )
         (case_dir / "strings.js").write_text(shim, encoding="utf-8")
-        rendered = render_page(slug, case, "\n".join(replay))
-        (case_dir / "index.html").write_text(re.sub(r"(?m)[ \t]+$", "", rendered), encoding="utf-8")
+        rendered = re.sub(r"(?m)[ \t]+$", "", render_page(slug, case, "\n".join(replay)))
+        if route := case.get("route"):
+            (PORTFOLIO / "docs" / route.strip("/") / "index.html").write_text(rendered, encoding="utf-8")
+            (case_dir / "index.html").write_text(redirect_page(route, case["title"]), encoding="utf-8")
+        else:
+            (case_dir / "index.html").write_text(rendered, encoding="utf-8")
+    (DESTINATION / "index.html").write_text(redirect_page("/#projects", "All projects"), encoding="utf-8")
     manifest = {"release": release, "source": "https://insightfully.it/en/projects/",
                 "sourceSha256": sha256(original.read_bytes()).hexdigest(), "cases": list(CASES)}
     (DESTINATION / "snapshot.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

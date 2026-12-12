@@ -80,8 +80,9 @@ CASES = {
         "locale": ("archive-market",),
         "inspect": "Inspect a normalised event",
         "method": "Pick an event to see the aliases grouped under a stable key. The replay compares quotes only after aligning the event and checking that the outcomes are complementary.",
-        "boundary": "Quotes, amounts and alerts are simulated. The older technical case illustrates a separate match and remains available.",
-        "source": ("Related sports arbitrage walkthrough", "/sports-arbitrage/"),
+        "boundary": "Quotes, amounts and alerts are simulated. This replay and the worked calculation below use different example fixtures.",
+        "source": ("Worked quote calculation", "#worked-example"),
+        "route": "/sports-arbitrage/",
     },
     "delivery-data": {
         "title": "Delivery data quality",

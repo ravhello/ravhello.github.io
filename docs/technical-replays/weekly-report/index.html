@@ -3,34 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>From portfolio data to a weekly report · Technical replay</title>
+  <title>From portfolio data to a weekly report · Riccardo Ravello</title>
   <meta name="description" content="Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.">
   <link rel="canonical" href="https://ravhello.github.io/technical-replays/weekly-report/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="From portfolio data to a weekly report · Technical replay">
   <meta property="og:description" content="Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.">
-  <link rel="stylesheet" href="../replays.css">
-  <link rel="stylesheet" href="../static/project-timeline.css">
-  <link rel="stylesheet" href="../static/project-generali.css">
-  <script defer src="strings.js"></script>
-  <script defer src="../static/project-viewport.js"></script>
-  <script defer src="../static/project-generali.js"></script>
-  <script defer src="../inspector.js"></script>
+  <link rel="stylesheet" href="/technical-replays/replays.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-timeline.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-generali.css">
+  <script defer src="/technical-replays/weekly-report/strings.js"></script>
+  <script defer src="/technical-replays/static/project-viewport.js"></script>
+  <script defer src="/technical-replays/static/project-generali.js"></script>
+  <script defer src="/technical-replays/live-state.js"></script>
+  <script defer src="/technical-replays/inspector.js"></script>
 </head>
 <body class="technical-page" data-case="weekly-report">
   <a class="skip" href="#main">Skip to content</a>
   <header class="lab-nav">
     <a class="lab-brand" href="/">Riccardo Ravello</a>
-    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Insightfully ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Insightfully ↗</a></nav>
   </header>
   <main class="lab-frame" id="main">
     <header class="lab-intro">
       <p class="lab-field">Data integration and review</p>
       <h1>From portfolio data to a weekly report</h1>
       <p>Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.</p>
-      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a></div>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a></div>
     </header>
-    <section class="lab-replays" aria-label="Interactive replay">
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
 <section class="gr" id="reportistica-generali-demo" data-gr data-gr-phase="4" data-gr-scene="email" data-gr-story-beat="ready" aria-label="Weekly AI report demo">
       <header class="gr-header">
         <div class="gr-title">
@@ -102,9 +104,9 @@
                   <figure class="gr-press">
                     <figcaption>Example news outlets</figcaption>
                     <div class="gr-press-marks">
-                      <img class="gr-press-mark" src="../static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg">
-                      <img class="gr-press-mark" src="../static/assets/generali-press-reuters-20261212.svg" width="66" height="18" alt="Reuters">
-                      <img class="gr-press-mark" src="../static/assets/generali-press-bbc-20261212.svg" width="42" height="12" alt="BBC">
+                      <img class="gr-press-mark" src="/technical-replays/static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg">
+                      <img class="gr-press-mark" src="/technical-replays/static/assets/generali-press-reuters-20261212.svg" width="66" height="18" alt="Reuters">
+                      <img class="gr-press-mark" src="/technical-replays/static/assets/generali-press-bbc-20261212.svg" width="42" height="12" alt="BBC">
                     </div>
                   </figure>
                 </div>
@@ -126,7 +128,7 @@
                   <div class="gr-story-windows">
                     <div data-gr-manual-window="portfolio"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 16v-3m4 3V8m4 8v-5" /></svg><b>Open the portfolio</b><span data-gr-manual-holdings>24 · 18 · 10</span></div>
                     <div data-gr-manual-window="market"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15l4-5 4 2 6-7m-5 0h5v5" /></svg><b>Look up prices</b><span data-gr-manual-market>€51.40</span></div>
-                    <div data-gr-manual-window="news"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg><b>Read the news</b><img class="gr-press-mark" src="../static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg"></div>
+                    <div data-gr-manual-window="news"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg><b>Read the news</b><img class="gr-press-mark" src="/technical-replays/static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg"></div>
                     <div data-gr-manual-window="sheet"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18m-18 5h18m-12-5v10" /></svg><b>Copy into the spreadsheet</b><span data-gr-manual-sheet>—</span></div>
                   </div>
                 </div>
@@ -226,7 +228,8 @@
       <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
       <p class="lab-boundary">Portfolio positions, market data and the final email are examples. The replay simulates delivery and approval.</p>
     </section>
+
   </main>
-  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Public case ↗</a></footer>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Insightfully ↗</a></footer>
 </body>
 </html>

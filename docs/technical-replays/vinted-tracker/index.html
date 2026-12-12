@@ -3,36 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vinted Tracker · Technical replay</title>
+  <title>Vinted Tracker · Riccardo Ravello</title>
   <meta name="description" content="Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.">
   <link rel="canonical" href="https://ravhello.github.io/technical-replays/vinted-tracker/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vinted Tracker · Technical replay">
   <meta property="og:description" content="Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.">
-  <link rel="stylesheet" href="../replays.css">
-  <link rel="stylesheet" href="../static/project-timeline.css">
-  <link rel="stylesheet" href="../static/project-vinted.css">
-  <link rel="stylesheet" href="../static/project-vinted-sales.css">
-  <script defer src="strings.js"></script>
-  <script defer src="../static/project-viewport.js"></script>
-  <script defer src="../static/project-vinted.js"></script>
-  <script defer src="../static/project-vinted-sales.js"></script>
-  <script defer src="../inspector.js"></script>
+  <link rel="stylesheet" href="/technical-replays/replays.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-timeline.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-vinted.css">
+  <link rel="stylesheet" href="/technical-replays/static/project-vinted-sales.css">
+  <script defer src="/technical-replays/vinted-tracker/strings.js"></script>
+  <script defer src="/technical-replays/static/project-viewport.js"></script>
+  <script defer src="/technical-replays/static/project-vinted.js"></script>
+  <script defer src="/technical-replays/static/project-vinted-sales.js"></script>
+  <script defer src="/technical-replays/live-state.js"></script>
+  <script defer src="/technical-replays/inspector.js"></script>
 </head>
 <body class="technical-page" data-case="vinted-tracker">
   <a class="skip" href="#main">Skip to content</a>
   <header class="lab-nav">
     <a class="lab-brand" href="/">Riccardo Ravello</a>
-    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#vintedtracker">Insightfully ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="/#projects">Projects</a><a href="https://insightfully.it/en/projects/#vintedtracker">Insightfully ↗</a></nav>
   </header>
   <main class="lab-frame" id="main">
     <header class="lab-intro">
       <p class="lab-field">Market data and decision rules</p>
       <h1>Vinted Tracker</h1>
       <p>Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.</p>
-      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a><a href="https://tracker.novarilo.shop/">Vinted Tracker product ↗</a></div>
+      <div class="lab-links"><a href="#inspector">Inspect the fixture ↓</a><a href="https://tracker.novarilo.shop/">Vinted Tracker product ↗</a></div>
     </header>
-    <section class="lab-replays" aria-label="Interactive replay">
+    <section class="lab-replays" id="demo" aria-label="Interactive replay">
+      <div class="lab-live" data-live-state hidden></div>
 <div class="vtd-workflows" data-vtd-workflows data-vtd-active-flow="buy">
       <div class="vtd-flow-picker" role="group" aria-label="Vinted Tracker workflows">
         <button type="button" data-vtd-flow-choice="buy" aria-controls="vtd-flow-buy" aria-pressed="true">
@@ -353,7 +355,8 @@
       <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
       <p class="lab-boundary">Listings, comparisons and both transaction paths are simulated. The selling scenario starts with an item the seller already owns.</p>
     </section>
+
   </main>
-  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#vintedtracker">Public case ↗</a></footer>
+  <footer class="lab-footer"><a href="/#projects">All projects</a><a href="https://insightfully.it/en/projects/#vintedtracker">Insightfully ↗</a></footer>
 </body>
 </html>
