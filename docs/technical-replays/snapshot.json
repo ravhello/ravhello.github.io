@@ -1,0 +1,14 @@
+{
+  "release": "2026-12-12-v4.2.190-vinted-stile-condiviso",
+  "source": "https://insightfully.it/en/projects/",
+  "sourceSha256": "2c161a310c61481068493019e20c77278317b51974b181a9d742e87d41698c57",
+  "cases": [
+    "air-france-klm",
+    "vinted-tracker",
+    "weekly-report",
+    "scopone",
+    "spotlight",
+    "quote-matching",
+    "delivery-data"
+  ]
+}

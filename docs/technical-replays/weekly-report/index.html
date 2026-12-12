@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From portfolio data to a weekly report · Technical replay</title>
+  <meta name="description" content="Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.">
+  <link rel="canonical" href="https://ravhello.github.io/technical-replays/weekly-report/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="From portfolio data to a weekly report · Technical replay">
+  <meta property="og:description" content="Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.">
+  <link rel="stylesheet" href="../replays.css">
+  <link rel="stylesheet" href="../static/project-timeline.css">
+  <link rel="stylesheet" href="../static/project-generali.css">
+  <script defer src="strings.js"></script>
+  <script defer src="../static/project-viewport.js"></script>
+  <script defer src="../static/project-generali.js"></script>
+  <script defer src="../inspector.js"></script>
+</head>
+<body class="technical-page" data-case="weekly-report">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Data integration and review</p>
+      <h1>From portfolio data to a weekly report</h1>
+      <p>Trace a simulated Generali reporting workflow from closing prices and source evidence to a reviewed email.</p>
+      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a></div>
+    </header>
+    <section class="lab-replays" aria-label="Interactive replay">
+<section class="gr" id="reportistica-generali-demo" data-gr data-gr-phase="4" data-gr-scene="email" data-gr-story-beat="ready" aria-label="Weekly AI report demo">
+      <header class="gr-header">
+        <div class="gr-title">
+          <span class="gr-emblem"><svg width="27" height="27" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 16v-3m4 3V8m4 8v-5" /></svg></span>
+          <div><h3>Weekly AI report</h3><p>Design example · fictional portfolio</p></div>
+        </div>
+        <button type="button" class="gr-play" data-gr-play hidden><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg><span data-gr-play-label>Play report</span></button>
+      </header>
+      <div class="gr-steps" data-gr-interactive role="group" aria-label="Reporting workflow stages" hidden><button type="button" class="gr-step" data-gr-step="0" aria-pressed="false"><span class="gr-step-icon"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10 5h4m-3 13h2" /></svg></span><span><strong>The client</strong><small>The Friday report</small></span></button><button type="button" class="gr-step" data-gr-step="1" aria-pressed="false"><span class="gr-step-icon"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15l4-5 4 2 6-7m-5 0h5v5" /></svg></span><span><strong>Closing prices</strong><small>Calculate returns</small></span></button><button type="button" class="gr-step" data-gr-step="2" aria-pressed="false"><span class="gr-step-icon"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg></span><span><strong>Sources</strong><small>Gather the evidence</small></span></button><button type="button" class="gr-step" data-gr-step="3" aria-pressed="false"><span class="gr-step-icon"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9m-9 5h8m-8 5h5m-5 5h5m4-2 5-6 2 2-5 6-3 1z" /></svg></span><span><strong>Report draft</strong><small>From sources to email</small></span></button><button type="button" class="gr-step" data-gr-step="4" aria-pressed="true"><span class="gr-step-icon"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg></span><span><strong>Review and send</strong><small>Back to the client</small></span></button></div>
+      <div class="gr-workspace">
+        <div class="gr-portfolio">
+          <div class="gr-week"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></svg> <span>Friday 4 Dec · 18:00</span></div>
+          <dl class="gr-metrics">
+            <div><dt>Portfolio value</dt><dd data-gr-value>€3,709.00</dd></div>
+            <div><dt>Weekly change</dt><dd data-gr-total-gain>+€16.00</dd></div>
+          </dl>
+          <div class="gr-assets" data-gr-interactive role="group" aria-label="Choose a simulated share" hidden><button type="button" class="gr-stock" data-gr-stock="0" aria-pressed="false"><span class="gr-stock-id">EOL-01</span><span><strong>Wind energy</strong><small data-gr-stock-quantity="0"></small></span><span data-gr-stock-value="0" class="gr-stock-delta"></span></button><button type="button" class="gr-stock" data-gr-stock="1" aria-pressed="true"><span class="gr-stock-id">RET-02</span><span><strong>Retail</strong><small data-gr-stock-quantity="1"></small></span><span data-gr-stock-value="1" class="gr-stock-delta"></span></button><button type="button" class="gr-stock" data-gr-stock="2" aria-pressed="false"><span class="gr-stock-id">TEC-03</span><span><strong>Industrial technology</strong><small data-gr-stock-quantity="2"></small></span><span data-gr-stock-value="2" class="gr-stock-delta"></span></button></div>
+        </div>
+        <div class="gr-stage" data-gr-area>
+          <div class="gr-cinema" aria-hidden="true">
+            <svg viewbox="0 0 640 48" preserveaspectratio="none" fill="none" focusable="false">
+              <path d="M0 39h148l24-12h114l26 7h86l56-20h186M0 48h198l42-12h114l24 7h106l30-8h126"></path>
+            </svg>
+            <span class="gr-cinema-kicker"><span data-gr-chapter>5 / 5</span><strong data-gr-chapter-name>Email</strong></span>
+            <span class="gr-cinema-status"><span class="gr-cinema-dot"></span><span data-gr-status>Report ready</span></span>
+          </div>
+
+          <section class="gr-pane gr-pane--investor" data-gr-pane="0" aria-label="Your portfolio" hidden>
+            <div class="gr-customer-copy">
+              <p class="gr-eyebrow"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10 5h4m-3 13h2" /></svg> The client</p>
+              <h4>How did my shares do?</h4>
+              <p class="gr-weekly-line">Every Friday, my bank emails me a summary of how my shares performed.</p>
+              <p class="gr-story-question">How is my report prepared?</p>
+            </div>
+            <div class="gr-story-phone">
+              <div class="gr-story-phone-head"><strong>Banca Generali</strong><small data-gr-story-day></small></div>
+              <div class="gr-story-phone-summary"><span>Your portfolio</span>
+                <strong data-gr-story-closing></strong><small data-gr-story-gain></small>
+              </div>
+              <ul class="gr-story-stocks"><li class="gr-story-stock"><span>Wind energy</span><span class="gr-story-spark" data-gr-story-spark="0" aria-hidden="true"></span><strong class="gr-story-change" data-gr-story-change="0"></strong></li><li class="gr-story-stock"><span>Retail</span><span class="gr-story-spark" data-gr-story-spark="1" aria-hidden="true"></span><strong class="gr-story-change" data-gr-story-change="1"></strong></li><li class="gr-story-stock"><span>Industrial technology</span><span class="gr-story-spark" data-gr-story-spark="2" aria-hidden="true"></span><strong class="gr-story-change" data-gr-story-change="2"></strong></li></ul>
+            </div>
+          </section>
+          <section class="gr-pane" data-gr-pane="1" aria-label="Simulated price trend" hidden>
+            <p class="gr-eyebrow"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15l4-5 4 2 6-7m-5 0h5v5" /></svg> Calculate price movements</p>
+            <div class="gr-stage-heading"><h4 data-gr-chart-name></h4><strong data-gr-chart-gain></strong></div>
+            <div class="gr-chart gr-media" data-gr-chart></div>
+            <div class="gr-between"><span data-gr-start></span><span data-gr-close></span></div>
+            <div class="gr-story-inputs gr-closure-calculation" aria-label="Impact on the portfolio" data-gr-interactive hidden>
+              <span data-gr-story-holdings></span> × <span data-gr-story-prices></span> = <strong class="gr-closure-impact" data-gr-story-result></strong>
+            </div>
+          </section>
+          <section class="gr-pane" data-gr-pane="2" aria-label="Sample report sources" hidden>
+            <p class="gr-eyebrow"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg> Research across sources</p>
+            <h4>Three sources to put the week in context</h4>
+            <div class="gr-media">
+              <div class="gr-sources" role="group" aria-label="Select a simulated source"><button type="button" class="gr-source" data-gr-source="0" data-gr-reveal="1" aria-pressed="true"><span class="gr-source-icon"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15l4-5 4 2 6-7m-5 0h5v5" /></svg></span><span><strong>Market closing prices</strong><small data-gr-source-time="0"></small></span><i aria-hidden="true">1</i></button><button type="button" class="gr-source" data-gr-source="1" data-gr-reveal="2" aria-pressed="false"><span class="gr-source-icon"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg></span><span><strong>Company announcement</strong><small data-gr-source-time="1"></small></span><i aria-hidden="true">2</i></button><button type="button" class="gr-source" data-gr-source="2" data-gr-reveal="3" aria-pressed="false"><span class="gr-source-icon"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9m-9 5h8m-8 5h5m-5 5h5m4-2 5-6 2 2-5 6-3 1z" /></svg></span><span><strong>Sector news roundup</strong><small data-gr-source-time="2"></small></span><i aria-hidden="true">3</i></button></div>
+              <article class="gr-source-detail">
+                <strong data-gr-source-heading></strong>
+                <p data-gr-source-body></p>
+              </article>
+            </div>
+            <div data-gr-evidence-slot="sources">
+
+              <div class="gr-source-handoff" data-gr-evidence-bundle aria-label="In the report">
+                <div class="gr-thread-value"><b><small class="gr-proof-ref">[1]</small> <span data-gr-thread-code></span></b><strong data-gr-thread-amount></strong></div>
+                <div class="gr-excerpt"><b>[2] <span>Company announcement</span></b><span data-gr-thread-company></span></div>
+                <div class="gr-excerpt gr-excerpt--press">
+                  <b>[3] <span>Sector news roundup</span></b><span data-gr-thread-sector></span>
+                  <figure class="gr-press">
+                    <figcaption>Example news outlets</figcaption>
+                    <div class="gr-press-marks">
+                      <img class="gr-press-mark" src="../static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg">
+                      <img class="gr-press-mark" src="../static/assets/generali-press-reuters-20261212.svg" width="66" height="18" alt="Reuters">
+                      <img class="gr-press-mark" src="../static/assets/generali-press-bbc-20261212.svg" width="42" height="12" alt="BBC">
+                    </div>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="gr-pane gr-pane--compare" data-gr-pane="3" aria-label="Report draft" hidden>
+            <p class="gr-eyebrow"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8m-4-4v4" /></svg> The bank team</p>
+            <h4>From sources to email</h4>
+            <div class="gr-compare-grid">
+              <article class="gr-compare-lane gr-compare-before">
+                <header class="gr-compare-head"><span>Before</span><h5>The team writes an email for each client</h5></header>
+                <div class="gr-compare-clients">
+                  <p><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 16v-3m4 3V8m4 8v-5" /></svg> <span>Client</span> <strong data-gr-compare-client>1</strong></p>
+                  <span class="gr-compare-client-dots" aria-hidden="true"><i data-gr-compare-slot="1"></i><i data-gr-compare-slot="2"></i><i data-gr-compare-slot="3"></i></span>
+                </div>
+                <div class="gr-story-manual">
+                  <div class="gr-story-windows">
+                    <div data-gr-manual-window="portfolio"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 16v-3m4 3V8m4 8v-5" /></svg><b>Open the portfolio</b><span data-gr-manual-holdings>24 · 18 · 10</span></div>
+                    <div data-gr-manual-window="market"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 15l4-5 4 2 6-7m-5 0h5v5" /></svg><b>Look up prices</b><span data-gr-manual-market>€51.40</span></div>
+                    <div data-gr-manual-window="news"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg><b>Read the news</b><img class="gr-press-mark" src="../static/assets/generali-press-bloomberg-20261212.svg" width="70" height="13" alt="Bloomberg"></div>
+                    <div data-gr-manual-window="sheet"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18m-18 5h18m-12-5v10" /></svg><b>Copy into the spreadsheet</b><span data-gr-manual-sheet>—</span></div>
+                  </div>
+                </div>
+                <div class="gr-compare-manual-mail">
+                  <svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg><strong>Email drafted by hand</strong><span data-gr-manual-value>—</span>
+                  <span class="gr-manual-sentence" data-gr-manual-sentence aria-hidden="true"></span>
+                </div>
+                <span class="gr-story-cursor" data-gr-manual-cursor aria-hidden="true">
+                  <svg viewbox="0 0 24 24" width="20" height="20" focusable="false"><path d="M1 1l17 12-8 1.5-3.5 7z" fill="currentColor" stroke="#39212d" stroke-width="1.6" stroke-linejoin="round" /></svg>
+                </span>
+              </article>
+              <article class="gr-compare-lane gr-compare-after">
+                <header class="gr-compare-head"><span>After</span><h5>AI writes the report using portfolio data and news</h5></header>
+                <div class="gr-compare-flow">
+                  <div data-gr-evidence-slot="draft"></div>
+                  <div class="gr-transfer-gap" aria-hidden="true"></div>
+                  <div data-gr-report-slot="draft"></div>
+                  <div class="gr-transfer-layer" data-gr-transfer-layer aria-hidden="true">
+                    <span data-gr-flight="amount"><b>[1]</b><span data-gr-flight-text></span></span>
+                    <span data-gr-flight="company"><b>[2]</b><span data-gr-flight-text></span></span>
+                    <span data-gr-flight="sector"><b>[3]</b><span data-gr-flight-text></span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <details class="gr-draft-details">
+              <summary>Calculated results and possible explanations</summary>
+              <div class="gr-notes">
+                <div><span class="gr-tag"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg> Calculated figure</span><p data-gr-fact></p><span class="gr-cite">[1]</span></div>
+                <div><span class="gr-tag gr-tag--possible"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" /></svg> Possible factors</span><p data-gr-reading></p><span class="gr-cite">[2] [3]</span></div>
+              </div>
+            </details>
+          </section>
+          <section class="gr-pane gr-pane--mail" data-gr-pane="4" aria-label="Report email preview">
+            <p class="gr-eyebrow"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg> Draft prepared by AI</p>
+            <div data-gr-report-slot="email">
+            <article class="gr-envelope gr-compare-report" data-gr-report-card>
+              <div class="gr-mail-meta">
+                <span><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg> Banca Generali</span><strong>Friday</strong>
+              </div>
+              <div class="gr-mail-body">
+                <h4>Your shares this week</h4>
+                <div class="gr-report-columns" aria-hidden="true"><span>Share</span><span>Change %</span><span>Impact in euros</span></div>
+                <ul class="gr-compare-rows" aria-label="Price change and contribution in euros for each holding" data-gr-interactive hidden><li data-gr-compare-row="0"><span class="gr-stock-name">Wind energy</span><small class="gr-mail-percent" data-gr-mail-change="0"></small><strong data-gr-mail-contribution="0" data-gr-compare-contribution="0"></strong></li><li data-gr-compare-row="1"><span class="gr-stock-name">Retail</span><small class="gr-mail-percent" data-gr-mail-change="1"></small><strong data-gr-mail-contribution="1" data-gr-compare-contribution="1"></strong></li><li data-gr-compare-row="2"><span class="gr-stock-name">Industrial technology</span><small class="gr-mail-percent" data-gr-mail-change="2"></small><strong data-gr-mail-contribution="2" data-gr-compare-contribution="2"></strong></li></ul>
+                <div class="gr-compare-total"><span>Weekly change</span><strong data-gr-compare-total>+€16.00</strong></div>
+                <div class="gr-compare-context gr-ai-comment">
+                  <div class="gr-ai-comment-title"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg><b>AI commentary</b><span data-gr-thread-code>RET-02</span></div>
+                  <p><span class="gr-ai-phrase" data-gr-ai-phrase="company"><span class="gr-ai-trace" data-gr-clause-text>The company says that running more promotions has reduced its margin on sales.</span> <small>[2]</small></span>
+                  <span class="gr-ai-phrase" data-gr-ai-phrase="sector"><span class="gr-ai-trace" data-gr-clause-text>The wider retail sector also slowed. Both factors may have contributed to the fall in the share price.</span> <small>[3]</small></span></p>
+                </div>
+                <div class="gr-mail-sources" role="group" aria-label="Included references">
+                  <button type="button" data-gr-mail-source="0" disabled>[1] Closing prices</button>
+                  <button type="button" data-gr-mail-source="1" disabled>[2] Company</button>
+                  <button type="button" data-gr-mail-source="2" disabled>[3] Sector</button>
+                </div>
+              </div>
+            </article>
+            </div>
+            <div class="gr-send-desk" data-gr-interactive hidden>
+              <div class="gr-approval">
+                <strong class="gr-review-team"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8m-4-4v4" /></svg> The bank team</strong>
+                <p class="gr-approval-note" data-gr-approval-note>The team reviews the email and confirms with one click.</p>
+                <div class="gr-confirm-action">
+                  <button type="button" class="gr-approve" data-gr-approve disabled><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg><span data-gr-approve-label>Confirm and send</span></button>
+                  <span class="gr-story-cursor gr-confirm-cursor" aria-hidden="true">
+                    <svg viewbox="0 0 24 24" width="20" height="20" focusable="false"><path d="M1 1l17 12-8 1.5-3.5 7z" fill="currentColor" stroke="#39212d" stroke-width="1.6" stroke-linejoin="round" /></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="gr-delivery-phone">
+                <div class="gr-lock-header"><b>The client</b><time>18:00</time></div>
+                <button type="button" class="gr-weekly-notification gr-open-report" data-gr-open-report aria-expanded="false" aria-controls="gr-inbox-report" disabled>
+                  <svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg><span class="gr-push-copy"><span class="gr-push-app">New email</span><b>Banca Generali</b><span>Your shares this week</span><small data-gr-open-label>Open the Friday report</small></span>
+                </button>
+                <div id="gr-inbox-report" data-gr-report-slot="phone" hidden></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <p class="gr-live" role="status" data-gr-live></p>
+      <details class="gr-method">
+        <summary><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 16v-3m4 3V8m4 8v-5" /></svg> How the workflow works</summary>
+        <p>Every Friday the system matches each client’s holdings to market prices and gathers relevant news. AI drafts a commentary with references, distinguishing figures from possible explanations. The team reviews and confirms the email before sending.</p>
+      </details>
+      <template data-gr-assets>[{"code": "EOL-01", "name": "Energia eolica", "quantity": 24, "prices": [5000, 5040, 5070, 5110, 5080, 5140]}, {"code": "RET-02", "name": "Commercio al dettaglio", "quantity": 18, "prices": [7600, 7520, 7510, 7360, 7280, 7330]}, {"code": "TEC-03", "name": "Tecnologia industriale", "quantity": 10, "prices": [11250, 11310, 11360, 11420, 11400, 11560]}]</template>
+      <div data-gr-ai-copy="0" hidden><span data-gr-clause="company">The company announced two new wind farms.</span><span data-gr-clause="sector">Wind stocks also recovered. Both developments may have helped the share price rise.</span></div><div data-gr-ai-copy="1" hidden><span data-gr-clause="company">The company says that running more promotions has reduced its margin on sales.</span><span data-gr-clause="sector">The wider retail sector also slowed. Both factors may have contributed to the fall in the share price.</span></div><div data-gr-ai-copy="2" hidden><span data-gr-clause="company">The company announced a deal to license its industrial software.</span><span data-gr-clause="sector">Industrial technology stocks also rose. The broader upturn may have supported the share price.</span></div>
+      <template data-gr-days>["2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"]</template>
+    </section>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Reconcile a position</h2>
+        <p>Change the valuation date to recalculate position values directly from the replay fixture. The review step distinguishes the calculated price change, published facts and a possible explanation assembled for the draft.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">Portfolio positions, market data and the final email are examples. The replay simulates delivery and approval.</p>
+    </section>
+  </main>
+  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#reportistica-generali">Public case ↗</a></footer>
+</body>
+</html>

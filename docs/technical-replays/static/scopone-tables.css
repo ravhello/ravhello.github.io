@@ -1,0 +1,57 @@
+.sl-fleet.sf-tables {
+  inset: clamp(.3rem, 1vw, .65rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(.16rem, .5vw, .38rem);
+}
+
+.sf-game-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  contain: paint;
+  border: 1px solid #6c527f;
+  border-radius: clamp(.24rem, .6vw, .48rem);
+  background: radial-gradient(ellipse at 50% 40%, #4e3964, #2b2039 76%);
+}
+
+.sf-game-tile:nth-child(3n) { background: radial-gradient(ellipse at 43% 46%, #48415f, #291e37 77%); }
+.sf-game-tile:nth-child(4n) { background: radial-gradient(ellipse at 58% 47%, #543657, #2b2039 78%); }
+.sf-game-tile[data-sf-sweep] { border-color: #aac3ac; }
+.sf-game-tile > svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; }
+
+.sf-table-shadow { fill: #130c1b; opacity: .66; }
+.sf-table-rail { fill: #281c36; stroke: #9c7ab1; stroke-width: 1.65; }
+.sf-table-felt { fill: #4a365d; stroke: #795a91; stroke-width: 1; }
+.sf-game-tile:nth-child(3n) .sf-table-felt { fill: #42435f; }
+.sf-game-tile:nth-child(4n) .sf-table-felt { fill: #4c3552; }
+.sf-table-cross { fill: none; stroke: #b393cb; stroke-width: .8; opacity: .27; }
+
+.sf-table-seat { color: #b6efda; }
+.sf-table-seat[data-team="1"] { color: #e4c9ff; }
+.sf-seat-chair { fill: #241a32; stroke: currentColor; stroke-width: 1.7; }
+.sf-seat-halo { fill: currentColor; opacity: 0; }
+.sf-seat-person { fill: currentColor; opacity: .76; }
+.sf-table-seat[data-sf-active] .sf-seat-halo { opacity: .37; }
+.sf-table-seat[data-sf-active] .sf-seat-chair { fill: currentColor; }
+.sf-table-seat[data-sf-active] .sf-seat-person { fill: #271d33; opacity: 1; }
+.sf-table-seat[data-sf-empty] .sf-seat-hand { opacity: 0; }
+.sf-seat-hand { fill: currentColor; stroke: #2b1f39; stroke-width: .46; opacity: .7; }
+
+.sf-table-card { color: #66446e; }
+.sf-table-card[data-sf-suit="1"] { color: #74521c; }
+.sf-table-card[data-sf-suit="2"] { color: #34547a; }
+.sf-table-card[data-sf-suit="3"] { color: #226050; }
+.sf-table-card rect { fill: #fbf0d7; stroke: #58416c; stroke-width: .7; }
+.sf-table-card text { fill: currentColor; font-family: system-ui, sans-serif; font-weight: 850; }
+.sf-card-rank { font-size: 4.5px; }
+.sf-card-suit { font-size: 6.1px; text-anchor: middle; }
+
+@media (max-width: 520px) {
+  .sf-game-tile { border-color: #7d6291; }
+  .sf-table-rail { stroke-width: 2; }
+  .sf-seat-chair { stroke-width: 2.4; }
+  .sf-table-seat[data-sf-active] .sf-seat-halo { opacity: .5; }
+}

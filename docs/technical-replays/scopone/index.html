@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scopone self-play · Technical replay</title>
+  <meta name="description" content="Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.">
+  <link rel="canonical" href="https://ravhello.github.io/technical-replays/scopone/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scopone self-play · Technical replay">
+  <meta property="og:description" content="Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.">
+  <link rel="stylesheet" href="../replays.css">
+  <link rel="stylesheet" href="../static/project-timeline.css">
+  <link rel="stylesheet" href="../static/scopone-tables.css">
+  <link rel="stylesheet" href="../static/scopone-transition.css">
+  <link rel="stylesheet" href="../static/scopone-factory.css">
+  <link rel="stylesheet" href="../static/project-selfplay.css">
+  <script defer src="strings.js"></script>
+  <script defer src="../static/project-viewport.js"></script>
+  <script defer src="../static/scopone-tables.js"></script>
+  <script defer src="../static/scopone-transition.js"></script>
+  <script defer src="../static/scopone-factory-plan.js"></script>
+  <script defer src="../static/scopone-factory.js"></script>
+  <script defer src="../static/project-selfplay.js"></script>
+  <script defer src="../inspector.js"></script>
+</head>
+<body class="technical-page" data-case="scopone">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#scopone">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Reinforcement learning</p>
+      <h1>Scopone self-play</h1>
+      <p>Follow four agents in two teams, inspect the fixed evaluation fixture and explore the optional factory analogy.</p>
+      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a></div>
+    </header>
+    <section class="lab-replays" aria-label="Interactive replay">
+<div class="sl-demo" data-selfplay>
+      <header class="sl-header">
+        <div class="sl-brand">
+          <span class="sl-symbol" aria-hidden="true">
+            <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" width="23" height="23" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13l-3-3m4 11H6l3 3M5 8a7 7 0 0 0 0 8m14 0a7 7 0 0 0 0-8" /></svg>
+          </span>
+          <div><h3>Scopone against itself</h3><p>Training illustration with simulated hands</p></div>
+        </div>
+        <button type="button" class="sl-button sl-play" data-sl-play disabled>
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path data-sl-icon d="M8 5v14l11-7z" /></svg>
+          <span data-sl-label>Play video</span>
+        </button>
+      </header>
+      <div class="sl-presentation" data-sl-view>
+        <div class="sl-grid" data-sl-game id="scopone-partite">
+        <section class="sl-table" aria-label="Self-play excerpt">
+          <div class="sl-table-top">
+            <div class="sl-team"><span aria-hidden="true"></span><strong>AI 1 and AI 3 · in training</strong></div>
+            <div class="sl-team sl-team--past"><span aria-hidden="true"></span><strong>AI 2 and AI 4 · previous version</strong></div>
+          </div>
+          <div class="sl-camera" data-sl-camera>
+            <div class="sl-fleet" data-sl-fleet aria-hidden="true"></div>
+            <div class="sl-main" data-sl-main role="group" aria-label="AI 1 and AI 3 versus AI 2 and AI 4">
+              <div class="sl-seat sl-seat--n" data-sl-seat="0"><span aria-hidden="true"></span><strong>AI 1</strong></div><div class="sl-seat sl-seat--e" data-sl-seat="1"><span aria-hidden="true"></span><strong>AI 2</strong></div><div class="sl-seat sl-seat--s" data-sl-seat="2"><span aria-hidden="true"></span><strong>AI 3</strong></div><div class="sl-seat sl-seat--w" data-sl-seat="3"><span aria-hidden="true"></span><strong>AI 4</strong></div>
+              <div class="sl-felt"><div class="sl-cards" data-sl-cards></div></div>
+              <div class="sl-opening-cards" data-sl-opening hidden aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="sl-story">
+            <div>
+              <p class="sl-match" data-sl-match><strong>Two teams, four players</strong></p>
+              <p class="sl-move" data-sl-move>AI 1 and AI 3 (in green) train against the previous version (AI 2 and AI 4).</p>
+            </div>
+            <div class="sl-counter" data-sl-counter hidden>
+              <strong data-sl-total>0</strong><span>Simulated hands</span>
+            </div>
+          </div>
+          <div class="sl-score" aria-label="Points in the sample hand">
+            <div><span>Agent’s points</span><strong data-sl-home>—</strong></div>
+            <div><span>Copy’s points</span><strong data-sl-away>—</strong></div>
+          </div>
+        </section>
+        <section class="sl-analysis" aria-label="Training progress">
+          <div class="sl-test-head">
+            <div><h4>Performance against human players</h4><p>Simulated scenario</p></div>
+            <output data-sl-rate>50%</output>
+          </div>
+          <div class="sl-graph" data-sl-graph></div>
+          <div class="sl-graph-caption"><span>0 hands</span><span>512 hands</span></div>
+          <div class="sl-chart-legend"><span>Training checkpoints</span></div>
+          <p class="sl-bar-note">How often it chooses each capture in the same position</p>
+          <div class="sl-policy">
+            <div><strong>Capture with the 7</strong><progress data-sl-mix="0" max="1" value=".5" aria-label="Probability of playing the 7"></progress><output data-sl-prob="0">50%</output></div>
+            <div><strong>Capture with the 9</strong><progress data-sl-mix="1" max="1" value=".5" aria-label="Probability of playing the 9"></progress><output data-sl-prob="1">50%</output></div>
+          </div>
+        </section>
+        </div>
+        <div data-sl-transition id="scopone-transizione" hidden></div>
+        <section class="sl-factory" data-sl-factory id="scopone-turni" hidden></section>
+        <section class="sl-application-gate" data-sl-application-gate hidden aria-labelledby="scopone-applicazione-titolo">
+          <div class="sl-application-copy">
+            <span class="sl-application-symbol" aria-hidden="true">
+              <svg width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 20V10l5 3V9l5 3V4h4l3 16H3zm4-3h1m4 0h1m4 0h1" /></svg>
+            </span>
+            <div>
+              <h4 id="scopone-applicazione-titolo">Want to see how this method can help your business?</h4>
+              <p>See how the same principle helps find better strategies in a simulated factory.</p>
+            </div>
+          </div>
+          <button type="button" class="sl-button sl-application-action" data-sl-application-continue aria-controls="scopone-transizione scopone-turni">
+            <span>Continue to the simulation</span>
+            <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+          </button>
+        </section>
+      </div>
+      <div class="sl-controls">
+        <button type="button" class="sl-button sl-skip sl-skip--back" data-sl-prev disabled aria-label="Back 5 seconds">
+          <svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4m0 6h6M4 10a8 8 0 1 1 1 6" /></svg><span aria-hidden="true">5</span>
+        </button>
+        <div class="sl-range">
+          <label for="scopone-tempo" class="sl-sr">Playback position</label>
+          <div class="sl-range-track">
+            <input id="scopone-tempo" type="range" min="0" max="0" value="0" step="1" data-sl-scrub disabled>
+          </div>
+          <div class="sl-range-heading">
+            <output data-sl-count aria-live="off" aria-hidden="true">0:00 / 0:00</output>
+            <div class="sl-range-chapters" aria-hidden="true"><span>Scopone</span><span>Factory</span></div>
+          </div>
+        </div>
+        <button type="button" class="sl-button sl-skip sl-skip--forward" data-sl-next disabled aria-label="Forward 5 seconds">
+          <svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4m0 6h6M4 10a8 8 0 1 1 1 6" /></svg><span aria-hidden="true">5</span>
+        </button>
+        <div class="sl-epilogue-actions" data-sl-epilogue-actions hidden>
+          <button type="button" class="sl-button sl-epilogue-link" data-sl-factory-jump aria-controls="scopone-partite scopone-transizione scopone-turni">Go to the digital twin</button>
+          <button type="button" class="sl-button sl-epilogue-link" data-sl-bridge-jump aria-controls="scopone-partite scopone-transizione" hidden>Review the connection</button>
+        </div>
+      </div>
+      <p class="sl-note" data-sl-game-note>The chart uses made-up scores to illustrate fast early improvement followed by more gradual gains.</p>
+      <template data-sl-data>{"testHands":192,"roundSize":64,"opening":[{"seat":0,"card":10,"take":[],"table":[]},{"seat":1,"card":13,"take":[],"table":[10]},{"seat":2,"card":30,"take":[10],"table":[10,13]},{"seat":3,"card":16,"take":[],"table":[13]}],"comparison":[{"card":6,"take":[2,13]},{"card":18,"take":[13,24]}],"rounds":[{"games":0,"match":null,"wins":84,"draws":24,"prob":[0.5,0.5]},{"games":64,"match":{"score":[2,3],"id":64,"table":[30,24,11],"card":26,"take":[24,11],"turn":4},"wins":147,"draws":11,"prob":[0.6096,0.3904]},{"games":128,"match":{"score":[5,1],"id":128,"table":[34,11,5],"card":16,"take":[34,11],"turn":4},"wins":169,"draws":8,"prob":[0.5858,0.4142]},{"games":192,"match":{"score":[12,0],"id":192,"table":[29],"card":39,"take":[29],"turn":2},"wins":171,"draws":5,"prob":[0.6004,0.3996]},{"games":256,"match":{"score":[7,1],"id":256,"table":[11],"card":31,"take":[11],"turn":4},"wins":172,"draws":6,"prob":[0.6126,0.3874]},{"games":320,"match":{"score":[9,1],"id":320,"table":[28],"card":18,"take":[28],"turn":4},"wins":170,"draws":4,"prob":[0.5937,0.4063]},{"games":384,"match":{"score":[1,3],"id":384,"table":[9,3,32,18],"card":16,"take":[3,32],"turn":12},"wins":171,"draws":3,"prob":[0.6349,0.3651]},{"games":448,"match":{"score":[3,5],"id":448,"table":[38],"card":8,"take":[38],"turn":4},"wins":168,"draws":7,"prob":[0.6251,0.3749]},{"games":512,"match":{"score":[9,1],"id":512,"table":[23],"card":33,"take":[23],"turn":2},"wins":174,"draws":5,"prob":[0.6167,0.3833]}]}</template>
+    </div>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Inspect an evaluation checkpoint</h2>
+        <p>Select an illustrated checkpoint to calculate wins, draws and losses on the same 192 evaluation hands. Compare team win rate with win-equivalent score, which counts a draw as half a win.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">The checkpoint curve is an illustration. The optional digital twin is a separate simulated application of the training pattern.</p>
+    </section>
+  </main>
+  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#scopone">Public case ↗</a></footer>
+</body>
+</html>

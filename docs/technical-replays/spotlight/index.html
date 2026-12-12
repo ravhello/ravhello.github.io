@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotlight image search · Technical replay</title>
+  <meta name="description" content="Run the same query through a keyword ranking and a context ranking, then inspect relevance at different cutoffs.">
+  <link rel="canonical" href="https://ravhello.github.io/technical-replays/spotlight/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spotlight image search · Technical replay">
+  <meta property="og:description" content="Run the same query through a keyword ranking and a context ranking, then inspect relevance at different cutoffs.">
+  <link rel="stylesheet" href="../replays.css">
+  <link rel="stylesheet" href="../static/project-timeline.css">
+  <link rel="stylesheet" href="../static/project-spotlight.css">
+  <script defer src="strings.js"></script>
+  <script defer src="../static/project-viewport.js"></script>
+  <script defer src="../static/project-spotlight.js"></script>
+  <script defer src="../inspector.js"></script>
+</head>
+<body class="technical-page" data-case="spotlight">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#launchmetrics">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Search relevance</p>
+      <h1>Spotlight image search</h1>
+      <p>Run the same query through a keyword ranking and a context ranking, then inspect relevance at different cutoffs.</p>
+      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a><a href="https://www.launchmetrics.com/spotlight/">Launchmetrics Spotlight ↗</a></div>
+    </header>
+    <section class="lab-replays" aria-label="Interactive replay">
+<section class="sp-demo" data-spotlight-demo aria-label="Editorial catalogue search demo">
+      <header class="sp-head">
+        <div class="sp-head-copy">
+          <span class="sp-search-icon" aria-hidden="true"></span>
+          <div><p>Editorial image search</p><span>Sample catalogue · 4 real photos</span></div>
+        </div>
+        <button type="button" class="sp-play" data-sp-play disabled>
+          <span class="sp-play-glyph" aria-hidden="true"></span><span data-sp-play-label>Play demo</span>
+        </button>
+      </header>
+      <div class="sp-search-row">
+        <span class="sp-search-label" aria-hidden="true">Search</span>
+        <div class="sp-queries" role="group" aria-label="Sample searches">
+          <button type="button" data-sp-query="hat" data-sp-tokens="hat red" data-sp-context="worn" data-sp-subject="hat" data-sp-tone="red" data-sp-relevant="worn-city worn-lake" aria-pressed="true" disabled>Person wearing a red hat</button>
+        </div>
+      </div>
+      <div class="sp-stage" data-sp-viewport>
+        <div class="sp-lanes">
+        <section class="sp-search-lane" data-sp-lane="before" aria-label="Before">
+          <div class="sp-lane-head">
+            <div><p class="sp-small-label">Before</p><h3>Keyword search</h3></div>
+            <div class="sp-meter">
+              <span>Relevant in the top two</span><strong data-sp-score aria-live="polite">0 / 2</strong>
+            </div>
+          </div>
+          <div class="sp-query-bar">
+            <span class="sp-query-icon" aria-hidden="true"></span>
+            <span data-sp-typed aria-hidden="true">Person wearing a red hat</span>
+            <span class="sp-cursor" aria-hidden="true"></span>
+            <span class="sp-sr-only" data-sp-query-sr>Person wearing a red hat</span>
+          </div>
+          <div class="sp-result-slot">
+            <ol class="sp-gallery" id="spotlight-results-before" data-sp-gallery aria-label="Results in the simulated catalogue">
+        <li class="sp-card" data-sp-card="hat-knit" data-sp-index="0" data-sp-tokens="hat red" data-sp-context="object" data-sp-subject="hat" data-sp-tone="red">
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-hat-knit-20261211.webp" width="394" height="384" alt="Red wool hat on a faceless black display head" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>01</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Knitted hat</strong>
+              <span data-sp-card-context>Photo of the hat</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="false">
+                Hat only</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="hat-velvet" data-sp-index="1" data-sp-tokens="hat red" data-sp-context="object" data-sp-subject="hat" data-sp-tone="red">
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-hat-velvet.webp" width="576" height="384" alt="Red velvet hat photographed against a light background" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>02</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Velvet hat</strong>
+              <span data-sp-card-context>Photo of the hat</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="false">
+                Hat only</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="worn-city" data-sp-index="2" data-sp-tokens="hat red" data-sp-context="worn" data-sp-subject="hat" data-sp-tone="red" hidden>
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="true" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-worn-city.webp" width="576" height="384" alt="Person seen from behind in a red beanie and black coat in a city" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>03</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Person in a red beanie</strong>
+              <span data-sp-card-context>Hat being worn</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="true">
+                Relevant</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="worn-lake" data-sp-index="3" data-sp-tokens="hat red" data-sp-context="worn" data-sp-subject="hat" data-sp-tone="red" hidden>
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-worn-lake.webp" width="576" height="384" alt="Person seen from behind wearing a dark red hat by a frozen lake" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>04</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Hat worn by the lake</strong>
+              <span data-sp-card-context>Hat being worn</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="true">
+                Relevant</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li></ol>
+            <p class="sp-wait" data-sp-wait hidden>Waiting for the search</p>
+          </div>
+        </section>
+        <section class="sp-search-lane" data-sp-lane="after" aria-label="After">
+          <div class="sp-lane-head">
+            <div><p class="sp-small-label">After</p><h3>Context-aware search</h3></div>
+            <div class="sp-meter">
+              <span>Relevant in the top two</span><strong data-sp-score aria-live="polite">2 / 2</strong>
+            </div>
+          </div>
+          <div class="sp-query-bar">
+            <span class="sp-query-icon" aria-hidden="true"></span>
+            <span data-sp-typed aria-hidden="true">Person wearing a red hat</span>
+            <span class="sp-cursor" aria-hidden="true"></span>
+            <span class="sp-sr-only" data-sp-query-sr>Person wearing a red hat</span>
+          </div>
+          <div class="sp-result-slot">
+            <ol class="sp-gallery" id="spotlight-results-after" data-sp-gallery aria-label="Results in the simulated catalogue">
+        <li class="sp-card" data-sp-card="worn-city" data-sp-index="2" data-sp-tokens="hat red" data-sp-context="worn" data-sp-subject="hat" data-sp-tone="red">
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="true" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-worn-city.webp" width="576" height="384" alt="Person seen from behind in a red beanie and black coat in a city" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>01</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Person in a red beanie</strong>
+              <span data-sp-card-context>Hat being worn</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="true">
+                Relevant</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="worn-lake" data-sp-index="3" data-sp-tokens="hat red" data-sp-context="worn" data-sp-subject="hat" data-sp-tone="red">
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-worn-lake.webp" width="576" height="384" alt="Person seen from behind wearing a dark red hat by a frozen lake" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>02</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Hat worn by the lake</strong>
+              <span data-sp-card-context>Hat being worn</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="true">
+                Relevant</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="hat-knit" data-sp-index="0" data-sp-tokens="hat red" data-sp-context="object" data-sp-subject="hat" data-sp-tone="red" hidden>
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-hat-knit-20261211.webp" width="394" height="384" alt="Red wool hat on a faceless black display head" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>03</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Knitted hat</strong>
+              <span data-sp-card-context>Photo of the hat</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="false">
+                Hat only</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li>
+        <li class="sp-card" data-sp-card="hat-velvet" data-sp-index="1" data-sp-tokens="hat red" data-sp-context="object" data-sp-subject="hat" data-sp-tone="red" hidden>
+          <button type="button" class="sp-asset" data-sp-asset aria-pressed="false" disabled>
+            <img src="https://insightfully.it/assets/spotlight-392-hat-velvet.webp" width="576" height="384" alt="Red velvet hat photographed against a light background" loading="lazy" decoding="async">
+            <span class="sp-rank" aria-hidden="true" data-sp-rank>04</span>
+            <span class="sp-card-copy">
+              <strong data-sp-card-title>Velvet hat</strong>
+              <span data-sp-card-context>Photo of the hat</span>
+              <span class="sp-relevance" data-sp-relevance data-sp-match="false">
+                Hat only</span>
+            </span>
+            <span data-sp-card-subject hidden>Hat</span>
+            <span data-sp-card-tone hidden>Red</span>
+          </button>
+        </li></ol>
+            <p class="sp-wait" data-sp-wait hidden>Waiting for the search</p>
+          </div>
+        </section></div>
+        <div class="sp-stage-meta">
+          <p class="sp-stage-note" data-sp-note>The first two photos show people wearing a red hat.</p>
+          <button type="button" class="sp-more" data-sp-more aria-expanded="false" aria-controls="spotlight-results-after" hidden>Show all images</button>
+        </div>
+      </div>
+      <aside class="sp-inspect" aria-label="Why the image ranks here">
+        <div class="sp-inspect-title">
+          <p class="sp-small-label">Selected image</p>
+          <h3 data-sp-title>Person in a red beanie</h3>
+          <span class="sp-position" data-sp-position>Rank 3 → 1</span>
+        </div>
+        <dl class="sp-facts">
+          <div><dt>Context</dt><dd data-sp-fact-context>Hat being worn</dd></div>
+          <div><dt>Subject</dt><dd data-sp-fact-subject>Hat</dd></div>
+          <div><dt>Colour</dt><dd data-sp-fact-tone>Red</dd></div>
+        </dl>
+        <div class="sp-why">
+          <p class="sp-small-label">Why it ranks here</p>
+          <p data-sp-reason>The photo shows a person wearing a red hat.</p>
+        </div>
+      </aside>
+      <div class="sp-footer">
+        <div class="sp-step-buttons" role="group" aria-label="Search stages">
+          <button type="button" data-sp-step="0" aria-pressed="false" disabled>Type before</button>
+          <button type="button" data-sp-step="1" aria-pressed="false" disabled>Before results</button>
+          <button type="button" data-sp-step="2" aria-pressed="false" disabled>Type after</button>
+          <button type="button" data-sp-step="3" aria-pressed="true" disabled>Compare</button>
+        </div>
+        <label class="sp-scrub"><span>Replay position</span>
+          <input type="range" min="0" max="8200" step="100" value="8200" data-sp-scrub disabled>
+        </label>
+      </div>
+      <p class="sp-caption">Both searches use the same four photos. The score counts how many of the first two show a person wearing a red hat.</p>
+    </section>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Check relevance at K</h2>
+        <p>The two rankings use the same four images. The fixture labels images where a person is wearing the hat as relevant. Precision@k counts relevant results in the first k positions, divided by k.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">This four-image example illustrates the ranking task and the metric. It is not a measured improvement for the product catalogue.</p>
+    </section>
+  </main>
+  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#launchmetrics">Public case ↗</a></footer>
+</body>
+</html>

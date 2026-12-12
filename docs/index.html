@@ -17,7 +17,7 @@
   <link rel="icon" href="/assets/portfolio/favicon.png" type="image/png">
   <link rel="preload" href="/assets/portfolio/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
-  <link rel="stylesheet" href="styles.css?v=palletways-preview">
+  <link rel="stylesheet" href="styles.css?v=technical-replays">
 </head>
 <body class="portfolio-page portfolio-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +28,7 @@
       </a>
       <nav class="portfolio-nav" aria-label="Portfolio">
         <a href="#projects">Projects</a>
+        <a href="/technical-replays/">Technical replays</a>
         <a href="https://github.com/ravhello">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -36,7 +37,7 @@
     <section class="home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">Software <em>in action.</em></h1>
-        <p>Explore my work in applied AI, automation and developer tools through interactive demos, experiments and open-source code.</p>
+        <p>Explore interactive demos, inspect the data behind their results and run the open-source examples.</p>
         <a class="hero-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
       </div>
       <a class="hero-feature" href="/Insightfully-3D-bin-packing/#palletways" aria-labelledby="featured-packing-title" aria-describedby="featured-packing-comparison featured-packing-context">
@@ -74,23 +75,45 @@
           </a>
         </li>
         <li>
+          <a class="project-card" href="/technical-replays/air-france-klm/" aria-labelledby="forecast-title" aria-describedby="forecast-description">
+            <div class="project-media"><img src="/assets/portfolio/forecast-holdout.webp" width="720" height="400" alt="Observed and modelled passenger demand on the synthetic holdout" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Forecast evaluation</p>
+              <h3 id="forecast-title">Air France–KLM</h3>
+              <p class="project-description" id="forecast-description">Follow ticket sales into a demand curve and check model errors on the same temporal holdout.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="/technical-replays/vinted-tracker/" aria-labelledby="vinted-title" aria-describedby="vinted-description">
+            <div class="project-media"><img src="/assets/portfolio/vinted-workflows.webp" width="720" height="400" alt="Delivered price for a simulated purchase and the separate selling example" loading="lazy" decoding="async"></div>
+            <div class="project-copy">
+              <p class="category">Market data and decision rules</p>
+              <h3 id="vinted-title">Vinted Tracker</h3>
+              <p class="project-description" id="vinted-description">Trace listing comparisons, a budget-gated purchase and a separate AI-assisted selling workflow.</p>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </li>
+        <li>
           <a class="project-card" href="/presence-bridge/" aria-labelledby="presence-title" aria-describedby="presence-description">
-            <div class="project-media"><img src="/assets/portfolio/presence-bridge.webp" width="720" height="400" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-media"><img src="/assets/portfolio/presence-pair-receivers.webp" width="720" height="400" alt="Simulated iPhone pairing, three Bluetooth readings and the living room light turning on" loading="lazy" decoding="async"></div>
             <div class="project-copy">
               <p class="category">Home automation</p>
               <h3 id="presence-title">Presence Bridge</h3>
-              <p class="project-description" id="presence-description">Follow an iPhone through an apartment and see how Bluetooth readings become room estimates.</p>
+              <p class="project-description" id="presence-description">Follow QR pairing, Bluetooth receiver samples and a Home Assistant action when the room changes.</p>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
         </li>
         <li>
           <a class="project-card" href="/hackathon/" aria-labelledby="recommendation-title" aria-describedby="recommendation-description">
-            <div class="project-media"><img src="/assets/portfolio/your-next-purchase.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></div>
+            <div class="project-media"><img src="/assets/portfolio/your-next-purchase-stock.webp" width="930" height="695" alt="The replay compares three available products after removing sold-out socks" loading="lazy" decoding="async"></div>
             <div class="project-copy">
               <p class="category">Applied machine learning</p>
               <h3 id="recommendation-title">YourNextPurchase</h3>
-              <p class="project-description" id="recommendation-description">Watch a shop recommend products as purchase history, baskets and availability change.</p>
+              <p class="project-description" id="recommendation-description">Inspect how sign-up, likes, purchases and availability change the recommendations for one simulated shopper.</p>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </div>
           </a>
@@ -178,11 +201,14 @@
         </ul>
       </section>
       <section class="case-studies" aria-labelledby="case-studies-title">
-        <h2 id="case-studies-title">Case studies on Insightfully</h2>
+        <h2 id="case-studies-title">More technical replays</h2>
         <ul role="list">
-          <li><a href="https://insightfully.it/en/projects/palletways/">Palletways <span>42-pallet simulation <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="https://insightfully.it/en/projects/#yournextpurchase">YourNextPurchase <span>Hackathon-winning recommender <b aria-hidden="true">↗</b></span></a></li>
-          <li><a href="https://insightfully.it/en/projects/presence-pair/">Presence Pair <span>From iPhone pairing to room-level presence <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/weekly-report/">Weekly portfolio reporting <span>Valuations, evidence and review <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/scopone/">Scopone self-play <span>Checkpoint evaluation <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/spotlight/">Spotlight image search <span>Relevance at K <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/quote-matching/">Market quote matching <span>Source aliases and canonical events <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/delivery-data/">Delivery data quality <span>Address checks and weight estimation <b aria-hidden="true">↗</b></span></a></li>
+          <li><a href="/technical-replays/">All technical replays <span>Interactive cases and fixtures <b aria-hidden="true">↗</b></span></a></li>
         </ul>
       </section>
     </div>

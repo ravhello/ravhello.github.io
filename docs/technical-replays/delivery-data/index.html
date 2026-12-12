@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery data quality · Technical replay</title>
+  <meta name="description" content="Trace shipment address standardisation and compare approximate weight estimates against known weights.">
+  <link rel="canonical" href="https://ravhello.github.io/technical-replays/delivery-data/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Delivery data quality · Technical replay">
+  <meta property="og:description" content="Trace shipment address standardisation and compare approximate weight estimates against known weights.">
+  <link rel="stylesheet" href="../replays.css">
+  <link rel="stylesheet" href="../static/project-timeline.css">
+  <link rel="stylesheet" href="../static/archive-shell.css">
+  <link rel="stylesheet" href="../static/archive-operations.css">
+  <script defer src="strings.js"></script>
+  <script defer src="../static/project-viewport.js"></script>
+  <script defer src="../static/archive-operations.js"></script>
+  <script defer src="../inspector.js"></script>
+</head>
+<body class="technical-page" data-case="delivery-data">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#logistica">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Data engineering</p>
+      <h1>Delivery data quality</h1>
+      <p>Trace shipment address standardisation and compare approximate weight estimates against known weights.</p>
+      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a><a href="https://github.com/ravhello/MLOps">Delivery data preparation repository ↗</a></div>
+    </header>
+    <section class="lab-replays" aria-label="Interactive replay">
+<figure class="archive-lab archive-address ops-demo" data-ops-demo data-ops-durations="3900,5000,5600">
+      <figcaption class="ops-demo-caption">Example with fictional addresses</figcaption>
+      <div class="ops-controls" data-ops-controls hidden aria-label="Address normalisation steps">
+        <button type="button" data-ops-step="0">Imported rows</button><button type="button" data-ops-step="1">Standardise</button><button type="button" data-ops-step="2">Destinations</button>
+        <button type="button" data-ops-play><span data-ops-play-label>Play</span></button>
+      </div>
+      <div class="ops-captions">
+          <div class="ops-caption" data-ops-range="0:0">
+            <div class="ops-inner"><h5>Incoming addresses</h5><p>Two systems write the same address using different abbreviations and separators.</p></div>
+          </div>
+          <div class="ops-caption" data-ops-range="1:1">
+            <div class="ops-inner"><h5>A common format, one row at a time</h5><p>The system standardises the street, keeps 24/A and 24/B separate, and checks that the building number, postcode and country are consistent.</p></div>
+          </div>
+          <div class="ops-caption" data-ops-range="2:2">
+            <div class="ops-inner"><h5>From rows to destinations</h5><p>Shipments with the same address are grouped. Incomplete or inconsistent addresses go into a separate review list.</p></div>
+          </div></div>
+      <div class="ops-address-records" data-ops-range="0:1">
+        <div class="ops-inner">
+          <table class="archive-lab-table">
+            <thead><tr><th scope="col">Shipment</th><th scope="col">Address</th><th scope="col">Check</th></tr></thead>
+            <tbody>
+        <tr data-ops-cue="0:100">
+          <th scope="row">S-041</th>
+          <td>
+            <div class="ops-swap">
+              <div class="ops-address-raw" data-ops-until="1:320"><strong>V. del Telàio 24 A</strong><small><span>To.</span> · <span>10154 · Italy</span></small></div>
+              <div class="ops-address-aligned" data-ops-cue="1:320"><strong>VIA DEL TELAIO 24/A</strong><small>IT · 10154 · TO</small></div>
+            </div></td>
+          <td><div class="ops-swap">
+            <span data-ops-until="1:320" aria-hidden="true">—</span>
+            <span data-ops-cue="1:320"><span class="archive-status" data-state="valid">Complete key</span></span>
+          </div></td>
+        </tr>
+        <tr data-ops-cue="0:520">
+          <th scope="row">S-057</th>
+          <td>
+            <div class="ops-swap">
+              <div class="ops-address-raw" data-ops-until="1:1000"><strong>VIA DEL TELAIO 24-A</strong><small><span>TO</span> · <span>10154 · IT</span></small></div>
+              <div class="ops-address-aligned" data-ops-cue="1:1000"><strong>VIA DEL TELAIO 24/A</strong><small>IT · 10154 · TO</small></div>
+            </div></td>
+          <td><div class="ops-swap">
+            <span data-ops-until="1:1000" aria-hidden="true">—</span>
+            <span data-ops-cue="1:1000"><span class="archive-status" data-state="valid">Complete key</span></span>
+          </div></td>
+        </tr>
+        <tr data-ops-cue="0:940">
+          <th scope="row">S-083</th>
+          <td>
+            <div class="ops-swap">
+              <div class="ops-address-raw" data-ops-until="1:1740"><strong>via del telaio 24/B</strong><small><span>TO</span> · <span>10154 · IT</span></small></div>
+              <div class="ops-address-aligned" data-ops-cue="1:1740"><strong>VIA DEL TELAIO 24/B</strong><small>IT · 10154 · TO</small></div>
+            </div></td>
+          <td><div class="ops-swap">
+            <span data-ops-until="1:1740" aria-hidden="true">—</span>
+            <span data-ops-cue="1:1740"><span class="archive-status" data-state="valid">Complete key</span></span>
+          </div></td>
+        </tr>
+        <tr data-ops-cue="0:1360">
+          <th scope="row">S-091</th>
+          <td><div class="ops-address-raw"><strong>Via del Telaio</strong><small><span>TO</span> · <span>10154 · IT</span></small></div></td>
+          <td><div class="ops-swap">
+            <span data-ops-until="1:2490" aria-hidden="true">—</span>
+            <span data-ops-cue="1:2490"><span class="archive-status" data-state="warn">Missing building number</span></span>
+          </div></td>
+        </tr>
+        <tr data-ops-cue="0:1780">
+          <th scope="row">S-094</th>
+          <td><div class="ops-address-raw"><strong>via del telaio 24/A</strong><small><span>TO</span> · <span>10154 · France</span></small></div></td>
+          <td><div class="ops-swap">
+            <span data-ops-until="1:3210" aria-hidden="true">—</span>
+            <span data-ops-cue="1:3210"><span class="archive-status" data-state="warn">Check postcode and country</span></span>
+          </div></td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ops-address-results" data-ops-range="2:2">
+        <div class="ops-inner">
+
+            <div class="ops-address-card" data-ops-address-kind="valid" data-ops-cue="2:200">
+              <div><strong>VIA DEL TELAIO 24/A</strong><small>IT · 10154 · TO</small></div>
+              <div class="ops-address-shipments"><span data-ops-cue="2:400">S-041</span><span data-ops-cue="2:830">S-057</span></div>
+              <span data-ops-cue="2:930"><span class="archive-status" data-state="valid">Same destination</span></span>
+            </div>
+            <div class="ops-address-card" data-ops-address-kind="muted" data-ops-cue="2:1200">
+              <div><strong>VIA DEL TELAIO 24/B</strong><small>IT · 10154 · TO</small></div>
+              <div class="ops-address-shipments"><span data-ops-cue="2:1460">S-083</span></div>
+              <span data-ops-cue="2:1560"><span class="archive-status" data-state="muted">Separate destination</span></span>
+            </div>
+          <div class="ops-address-review" data-ops-cue="2:1900">
+            <strong>Addresses to check</strong><ul>
+              <li data-ops-cue="2:2000">
+                <span class="ops-address-shipments"><span>S-091</span></span>
+                <span class="archive-status" data-state="warn">Missing building number</span>
+              </li>
+              <li data-ops-cue="2:2600">
+                <span class="ops-address-shipments"><span>S-094</span></span>
+                <span class="archive-status" data-state="warn">Check postcode and country</span>
+              </li></ul>
+          </div>
+          <p class="ops-address-summary" data-ops-cue="2:3450">
+            <strong>3 shipments, 2 destinations</strong><span>2 addresses to check</span>
+          </p>
+        </div>
+      </div>
+      <details class="archive-trace">
+        <summary>Normalisation details</summary>
+        <p>In the original experiments, TF-IDF and DBSCAN suggested clusters of similar addresses. A join on the reference code linked each shipment to the normalised address record.</p>
+        <p>The demo uses fictional addresses. It groups identical complete keys made up of country, postcode, province, street, building number and suffix.</p>
+      </details>
+      <div data-ops-labels hidden>
+        <span data-ops-label="play">Play</span>
+        <span data-ops-label="pause">Pause</span>
+        <span data-ops-label="replay">Replay demo</span>
+      </div>
+      <p class="archive-sr" data-ops-announce aria-live="polite"></p>
+    </figure>
+<section class="archive-lab archive-imputation ops-demo" data-ops-demo data-ops-durations="3600,5200,7900" aria-label="Weight estimation demo">
+      <div class="ops-controls" data-ops-controls hidden>
+        <button type="button" class="ops-step" data-ops-step="0">Missing data</button><button type="button" class="ops-step" data-ops-step="1">Compare estimates</button><button type="button" class="ops-step" data-ops-step="2">Check the error</button>
+        <button type="button" class="ops-play" data-ops-play>
+          <span data-ops-play-label>Play</span>
+        </button>
+      </div>
+      <div class="ops-caption-stack"><div class="ops-caption" data-ops-range="0:0"><div class="ops-inner"><h5>The shipment is recorded, but its weight is missing</h5><p>The system has the volume and number of packages. The measured weight field is still empty.</p></div></div><div class="ops-caption" data-ops-range="1:1"><div class="ops-inner"><h5>Three models estimate the weight</h5><p>The same inputs give three estimates. Comparing them with measurements helps us choose a model.</p></div></div><div class="ops-caption" data-ops-range="2:2"><div class="ops-inner"><h5>We test the estimates</h5><p>For a test shipment, the model estimates the weight before seeing the reading on the scales.</p></div></div></div>
+
+      <div class="ops-weight-inputs" data-ops-range="0:1">
+        <div class="ops-inner">
+          <div class="archive-flow">
+            <div class="archive-flow-step" data-ops-cue="0:300">
+              <span>Recorded volume</span><strong>2.26 <span>m³</span></strong>
+            </div>
+            <div class="archive-flow-step" data-ops-cue="0:900">
+              <span>Package count</span><strong>6</strong>
+            </div>
+            <div class="archive-flow-step" data-ops-cue="0:1550">
+              <span>Measured weight</span><strong>—</strong>
+              <span class="archive-status" data-state="warn">Empty field</span>
+            </div>
+          </div>
+          <p class="archive-note" data-ops-cue="0:2350">The report keeps the empty field and records the estimate in a separate column.</p>
+        </div>
+      </div>
+
+      <div class="ops-weight-estimates" data-ops-range="1:1">
+        <div class="ops-inner">
+          <table class="archive-lab-table">
+            <caption class="archive-sr">Comparing weight estimates</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Estimated weight</th><th scope="col">Calculation</th></tr></thead>
+            <tbody><tr data-ops-cue="1:600"><th scope="row">Median baseline</th><td><strong>250 <span>kg</span></strong></td><td>One value for every shipment</td></tr><tr data-ops-cue="1:1450"><th scope="row">Three nearest neighbours (KNN)</th><td><strong>396 <span>kg</span></strong></td><td>Mean of the three closest cases</td></tr><tr data-ops-cue="1:2350"><th scope="row">Random Forest</th><td><strong>381 <span>kg</span></strong></td><td>Average of 64 tree predictions</td></tr></tbody>
+          </table>
+          <p class="archive-note" data-ops-cue="1:3250">Volume and package count are put on the same scale before comparing neighbours.</p>
+        </div>
+      </div>
+
+      <div class="ops-weight-validation" data-ops-range="2:2">
+        <div class="ops-inner">
+          <div class="ops-weight-example">
+            <p><strong>One test shipment</strong><small>2.50 <span>m³</span> · 6 <span>sample packages</span></small></p>
+            <div class="archive-flow ops-weight-pair">
+              <div class="archive-flow-step" data-ops-cue="2:450">
+                <span>Random Forest estimate</span><strong>402 <span>kg</span></strong>
+              </div>
+              <div class="archive-flow-step" data-ops-cue="2:1300">
+                <span>Weight on the scales</span><strong>410 <span>kg</span></strong>
+              </div>
+              <div class="archive-flow-step" data-ops-cue="2:2200">
+                <span>Difference</span><strong>8 <span>kg</span></strong>
+              </div>
+            </div>
+          </div>
+          <table class="archive-lab-table ops-weight-errors" data-ops-cue="2:2950">
+            <caption>Average error on four test shipments</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col" id="archive-imputation-error-metric">Mean absolute error</th></tr></thead>
+            <tbody><tr data-ops-cue="2:3300"><th scope="row" id="archive-imputation-error-0">Median baseline</th><td><strong>125.5 <span>kg</span></strong><meter class="archive-error-meter" min="0" max="125.500" value="125.500" aria-labelledby="archive-imputation-error-0 archive-imputation-error-metric"></meter></td></tr><tr data-ops-cue="2:3900"><th scope="row" id="archive-imputation-error-1">Three nearest neighbours (KNN)</th><td><strong>13.2 <span>kg</span></strong><meter class="archive-error-meter" min="0" max="125.500" value="13.167" aria-labelledby="archive-imputation-error-1 archive-imputation-error-metric"></meter></td></tr><tr data-ops-cue="2:4500"><th scope="row" id="archive-imputation-error-2">Random Forest</th><td><strong>11.3 <span>kg</span></strong><meter class="archive-error-meter" min="0" max="125.500" value="11.262" aria-labelledby="archive-imputation-error-2 archive-imputation-error-metric"></meter></td></tr></tbody>
+          </table>
+          <div class="ops-weight-result" data-ops-cue="2:5450">
+            <strong>The report keeps the estimate separate from measured weight</strong>
+            <p class="archive-note">For the original shipment, the Random Forest estimates <strong>381 <span>kg</span></strong>. Weighing the shipment gives its actual weight.</p>
+          </div>
+          <details class="archive-trace" data-ops-cue="2:5900">
+            <summary>How the comparison works</summary>
+            <p>The models are trained on 14 synthetic shipments. For four other rows, we hide the measured weight, make a prediction, then compare the two values.</p>
+          </details>
+        </div>
+      </div>
+
+      <p class="archive-note">Synthetic data example.</p>
+      <div data-ops-labels hidden>
+        <span data-ops-label="play">Play</span>
+        <span data-ops-label="pause">Pause</span>
+        <span data-ops-label="replay">Replay the weight estimate</span>
+      </div>
+      <p class="archive-sr" data-ops-announce aria-live="polite"></p>
+    </section>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Compare weight-estimation errors</h2>
+        <p>Compare the estimates for one incomplete record and the average absolute error on four held-out shipments. The most useful method depends on the validation result, the available fields and the cost of an estimation error.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">Addresses and shipment records are synthetic. An uncertain destination requires review, and a weight estimate is stored separately from a measured weight.</p>
+    </section>
+  </main>
+  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#logistica">Public case ↗</a></footer>
+</body>
+</html>

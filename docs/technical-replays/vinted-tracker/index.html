@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinted Tracker · Technical replay</title>
+  <meta name="description" content="Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.">
+  <link rel="canonical" href="https://ravhello.github.io/technical-replays/vinted-tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vinted Tracker · Technical replay">
+  <meta property="og:description" content="Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.">
+  <link rel="stylesheet" href="../replays.css">
+  <link rel="stylesheet" href="../static/project-timeline.css">
+  <link rel="stylesheet" href="../static/project-vinted.css">
+  <link rel="stylesheet" href="../static/project-vinted-sales.css">
+  <script defer src="strings.js"></script>
+  <script defer src="../static/project-viewport.js"></script>
+  <script defer src="../static/project-vinted.js"></script>
+  <script defer src="../static/project-vinted-sales.js"></script>
+  <script defer src="../inspector.js"></script>
+</head>
+<body class="technical-page" data-case="vinted-tracker">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lab-nav">
+    <a class="lab-brand" href="/">Riccardo Ravello</a>
+    <nav aria-label="Portfolio"><a href="../">Technical replays</a><a href="https://insightfully.it/en/projects/#vintedtracker">Insightfully ↗</a></nav>
+  </header>
+  <main class="lab-frame" id="main">
+    <header class="lab-intro">
+      <p class="lab-field">Market data and decision rules</p>
+      <h1>Vinted Tracker</h1>
+      <p>Compare purchase candidates by delivered price, then follow a separate selling workflow from product photos to a listing.</p>
+      <div class="lab-links"><a href="#inspector">Open the inspector ↓</a><a href="https://tracker.novarilo.shop/">Vinted Tracker product ↗</a></div>
+    </header>
+    <section class="lab-replays" aria-label="Interactive replay">
+<div class="vtd-workflows" data-vtd-workflows data-vtd-active-flow="buy">
+      <div class="vtd-flow-picker" role="group" aria-label="Vinted Tracker workflows">
+        <button type="button" data-vtd-flow-choice="buy" aria-controls="vtd-flow-buy" aria-pressed="true">
+          <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8zM9 10V6a3 3 0 1 1 6 0v4" /></svg><span><strong>Buy</strong><small>Find an item to buy</small></span>
+        </button>
+        <button type="button" data-vtd-flow-choice="sell" aria-controls="vtd-flow-sell" aria-pressed="false">
+          <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6 1.5-2h5L16 6h4v14H4V6z" /><circle cx="12" cy="13" r="3" /></svg><span><strong>Sell</strong><small>Start with photos of an item you own</small></span>
+        </button>
+      </div>
+      <div class="vtd-flow-deck" data-vtd-flow-deck>
+      <div id="vtd-flow-buy" data-vtd-flow-panel="buy">
+    <section class="vtd" data-vtd data-vtd-tone="positive" data-vtd-active-stage="query" data-vtd-query-state="typing" aria-label="Simulated buying demo">
+      <header class="vtd-head">
+        <div class="vtd-heading">
+          <span class="vtd-logo"><svg width="25" height="25" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 6-7" /><circle cx="16" cy="7" r="1" /></svg></span>
+          <div><h3>Vinted Tracker</h3><p>Buying · simulation</p></div>
+        </div>
+        <div class="vtd-examples" role="group" aria-labelledby="vtd-examples-label" data-vtd-interactive hidden>
+          <p id="vtd-examples-label">Examples</p>
+          <div class="vtd-choices"><button type="button" class="vtd-scenario" data-vtd-item="pack" data-vtd-asking="36" data-vtd-delivery="6" data-vtd-peers="48,52,54,58,66" data-vtd-peer-exclusions="39,43" aria-pressed="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14M9 16h6" /></svg><span>Backpack</span><span data-vtd-item-title hidden>Canvas backpack</span></button><button type="button" class="vtd-scenario" data-vtd-item="audio" data-vtd-asking="65" data-vtd-delivery="5" data-vtd-peers="66,69,72,76,80" data-vtd-peer-exclusions="54" aria-pressed="false"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="4" y="12" width="4" height="7" rx="2" /><rect x="16" y="12" width="4" height="7" rx="2" /></svg><span>Headphones</span><span data-vtd-item-title hidden>Wireless headphones</span></button><button type="button" class="vtd-scenario" data-vtd-item="shoe" data-vtd-asking="49" data-vtd-delivery="6" data-vtd-peers="62,69" data-vtd-peer-exclusions="38,40,78" aria-pressed="false"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6c0 1.7 1.3 3 3 3h12a2 2 0 0 0 0-4h-3l-5-6-4 3-3-2zM4 16h15" /></svg><span>Trainers</span><span data-vtd-item-title hidden>Running trainers</span></button></div>
+        </div>
+        <button type="button" class="vtd-replay" data-vtd-play hidden><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7z" /></svg><span data-vtd-play-label>Play demo</span></button>
+      </header>
+      <div class="vtd-phases" role="group" aria-label="Choose a step in the demo" data-vtd-interactive hidden><button type="button" data-vtd-stage="query" aria-pressed="true"><span aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 6-7" /><circle cx="16" cy="7" r="1" /></svg></span><strong>Find</strong><small>Spot a new listing</small></button><button type="button" data-vtd-stage="compare" aria-pressed="false"><span aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg></span><strong>Assess</strong><small>Compare market prices</small></button><button type="button" data-vtd-stage="checkout" aria-pressed="false"><span aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8zM9 10V6a3 3 0 1 1 6 0v4" /></svg></span><strong>Buy</strong><small>Apply your limits</small></button></div>
+      <div class="vtd-progress" data-vtd-interactive aria-hidden="true" hidden><span data-vtd-progress></span></div>
+      <div data-vtd-playback-area>
+      <div class="vtd-controls">
+        <div class="vtd-query-search" role="group" aria-label="Your search">
+          <p class="vtd-search-label" aria-hidden="true">Your search</p>
+          <div class="vtd-search-line" aria-hidden="true">
+            <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
+            <span class="vtd-search-value">
+              <span data-vtd-query-placeholder>What are you after?</span>
+              <span data-vtd-query-typed></span><i class="vtd-search-caret"></i>
+            </span>
+            <kbd>Enter ↵</kbd>
+          </div>
+          <span class="vtd-screenreader" data-vtd-query-name></span>
+        </div>
+        <div class="vtd-budget" data-vtd-interactive hidden>
+          <label for="vtd-budget">Purchase budget <output for="vtd-budget" data-vtd-budget-label>€75</output></label>
+          <input id="vtd-budget" data-vtd-budget type="range" min="35" max="95" step="1" value="75" aria-valuetext="75 euros">
+        </div>
+        <label class="vtd-auto" data-vtd-interactive hidden><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" /></svg><span>Auto-buy</span><input type="checkbox" data-vtd-auto checked></label>
+      </div>
+      <div class="vtd-thread" data-vtd-thread data-vtd-interactive hidden aria-hidden="true">
+        <div class="vtd-thread-item">
+          <span class="vtd-thread-thumb"></span>
+          <strong data-vtd-thread-name></strong>
+          <span class="vtd-thread-total"><b data-vtd-thread-total></b><small>Delivery included</small></span>
+        </div>
+        <p class="vtd-thread-next"><svg width="17" height="17" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg><span data-vtd-thread-next></span></p>
+      </div>
+      <div class="vtd-canvas" data-vtd-canvas>
+      <section class="vtd-chapter" data-vtd-chapter="query" aria-label="Find a new listing">
+        <div class="vtd-query-layout">
+          <div class="vtd-scan">
+            <div class="vtd-radar-frame" aria-hidden="true">
+              <svg class="vtd-radar" viewbox="0 0 240 180">
+                <circle cx="120" cy="90" r="76" /><circle cx="120" cy="90" r="53" /><circle cx="120" cy="90" r="29" />
+                <path d="M44 90h152M120 14v152" />
+                <g data-vtd-sweep><path d="M120 90 84 23a76 76 0 0 1 36-9z" /><path d="M120 90V14" /></g>
+                <circle cx="92" cy="124" r="3" data-vtd-reveal="1" />
+                <circle class="vtd-radar-match-halo" r="9" data-vtd-reveal="2" />
+                <circle class="vtd-radar-match" r="4" data-vtd-reveal="2" />
+              </svg>
+              <div class="vtd-radar-pin" data-vtd-reveal="2">
+                <div class="vtd-radar-photo" data-vtd-radar-photo><span class="vtd-picture vtd-picture--pack" data-vtd-picture="pack"><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14M9 16h6" /></svg></span><span class="vtd-picture vtd-picture--audio" data-vtd-picture="audio" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="4" y="12" width="4" height="7" rx="2" /><rect x="16" y="12" width="4" height="7" rx="2" /></svg></span><span class="vtd-picture vtd-picture--shoe" data-vtd-picture="shoe" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6c0 1.7 1.3 3 3 3h12a2 2 0 0 0 0-4h-3l-5-6-4 3-3-2zM4 16h15" /></svg></span></div>
+              </div>
+            </div>
+            <div class="vtd-query-result" data-vtd-reveal="2">
+              <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v8l9 9 9-9-9-8z" /><circle cx="7.5" cy="8" r="1" /></svg><div><strong data-vtd-query-result></strong><p>New listing</p></div><b data-vtd-query-price></b>
+            </div>
+          </div>
+          <div class="vtd-chapter-caption">
+            <p class="vtd-kicker"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 6-7" /><circle cx="16" cy="7" r="1" /></svg> Saved search</p>
+            <h4>As soon as a listing goes live</h4>
+            <p>The tracker finds items that match your search and calculates the total including delivery.</p>
+            <div class="vtd-query-feedback" data-vtd-reveal="3"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg> Send the listing for analysis</div>
+          </div>
+        </div>
+      </section>
+      <section class="vtd-chapter" data-vtd-chapter="compare" aria-label="Assess the price with AI" hidden>
+      <div class="vtd-grid">
+        <div class="vtd-listing">
+          <div class="vtd-photo" data-vtd-compare-photo aria-hidden="true"><span class="vtd-picture vtd-picture--pack" data-vtd-picture="pack"><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14M9 16h6" /></svg></span><span class="vtd-picture vtd-picture--audio" data-vtd-picture="audio" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="4" y="12" width="4" height="7" rx="2" /><rect x="16" y="12" width="4" height="7" rx="2" /></svg></span><span class="vtd-picture vtd-picture--shoe" data-vtd-picture="shoe" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6c0 1.7 1.3 3 3 3h12a2 2 0 0 0 0-4h-3l-5-6-4 3-3-2zM4 16h15" /></svg></span></div>
+          <div class="vtd-listing-copy">
+            <h4 data-vtd-name>Canvas backpack</h4>
+            <p data-vtd-condition>Very good condition</p>
+            <div class="vtd-cost">
+              <strong data-vtd-total>€42</strong>
+              <span data-vtd-price-breakdown>€36 + €6 delivery</span>
+            </div>
+          </div>
+        </div>
+        <div class="vtd-chart">
+          <div class="vtd-chart-head">
+            <div><h4>What are similar items listed for?</h4><p>Same category and condition</p></div>
+            <div class="vtd-market" data-vtd-reveal="2">
+              <span>Median</span><strong data-vtd-median>€54</strong>
+            </div>
+          </div>
+          <ul class="vtd-legend" aria-label="Chart legend">
+            <li><i class="vtd-legend-peer" aria-hidden="true"></i>Similar listings</li>
+            <li><i class="vtd-legend-focus" aria-hidden="true"></i>Selected listing</li>
+          </ul>
+          <div class="vtd-plot-shell" data-vtd-plot>
+    <svg class="vtd-plot" viewbox="0 0 600 156" role="img" aria-label="Five comparable asking prices from €48 to €66, with a median of €54. The selected listing is €42.">
+      <path d="M33 118H567" class="vtd-axis" />
+      <path d="M322.9 26v93" class="vtd-median-line" />
+      <circle cx="231.3" cy="60" r="6" class="vtd-dot" /><circle cx="292.4" cy="60" r="6" class="vtd-dot" /><circle cx="322.9" cy="60" r="6" class="vtd-dot" /><circle cx="383.9" cy="60" r="6" class="vtd-dot" /><circle cx="506.0" cy="60" r="6" class="vtd-dot" />
+      <path d="M139.8 95H322.9" class="vtd-connector" />
+      <circle cx="139.8" cy="95" r="9" class="vtd-candidate" />
+      <path d="M33.0 118v5" class="vtd-tick" /><text x="33.0" y="144">€35</text><path d="M109.3 118v5" class="vtd-tick" /><text x="109.3" y="144">€40</text><path d="M261.9 118v5" class="vtd-tick" /><text x="261.9" y="144">€50</text><path d="M414.4 118v5" class="vtd-tick" /><text x="414.4" y="144">€60</text><path d="M567.0 118v5" class="vtd-tick" /><text x="567.0" y="144">€70</text>
+    </svg>
+    </div>
+          <details class="vtd-evidence">
+            <summary><span data-vtd-peer-count>5 comparable listings</span></summary>
+            <ul data-vtd-evidence aria-label="Total prices used in the comparison"><li>€48</li><li>€52</li><li>€54</li><li>€58</li><li>€66</li></ul>
+            <p data-vtd-excluded>2 listings were excluded for different conditions or categories.</p>
+          </details>
+        </div>
+      </div>
+      <div class="vtd-verdict" data-vtd-reveal="3">
+        <div class="vtd-verdict-icon"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg></div>
+        <div class="vtd-verdict-copy">
+          <p>Example AI assessment</p>
+          <h4 data-vtd-verdict>Worth a closer look</h4>
+          <p data-vtd-reason>€42 is 22% below the median asking price for similar items and is within budget.</p>
+        </div>
+        <div class="vtd-delta" data-vtd-delta aria-hidden="true">−22%</div>
+      </div>
+      </section>
+      <section class="vtd-chapter" data-vtd-chapter="checkout" aria-label="Simulated automatic purchase" hidden>
+        <div class="vtd-story-panel">
+          <p class="vtd-kicker"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" /></svg> Your purchase rules</p>
+          <h4>The purchase goes ahead when checks pass</h4>
+          <div class="vtd-checkout-layout" data-vtd-purchase>
+            <ul class="vtd-checks">
+              <li data-vtd-gate="auto" data-vtd-reveal="1"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" /></svg><span><strong>Auto-buy</strong><small>Your chosen mode</small></span><b data-vtd-check-auto></b></li>
+              <li data-vtd-gate="budget" data-vtd-reveal="2"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M4 7h16M6 7l-4 8h8zM18 7l-4 8h8z" /></svg><span><strong>Total within budget</strong><small>Price plus delivery</small></span><b data-vtd-check-budget></b></li>
+              <li data-vtd-gate="deal" data-vtd-reveal="3"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg><span><strong>Price checked</strong><small>Price gap and quality of comparables</small></span><b data-vtd-check-deal></b></li>
+              <li data-vtd-gate="seller" data-vtd-reveal="4"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg><span><strong>Seller feedback</strong><small>Seller reputation check</small></span><b data-vtd-check-seller></b></li>
+            </ul>
+            <svg class="vtd-purchase-links" data-vtd-purchase-links data-vtd-auto-only hidden aria-hidden="true"><g data-vtd-purchase-route><path /><circle r="4" /></g><g data-vtd-purchase-route><path /><circle r="4" /></g><g data-vtd-purchase-route><path /><circle r="4" /></g><g data-vtd-purchase-route><path /><circle r="4" /></g></svg>
+            <div class="vtd-purchase-result">
+              <span class="vtd-purchase-port" data-vtd-purchase-port data-vtd-auto-only hidden aria-hidden="true"></span>
+              <article class="vtd-receipt" data-vtd-receipt>
+                <div class="vtd-purchase-decision" data-vtd-auto-only hidden>
+                  <span><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg></span>
+                  <div><p>All 4 checks passed</p><h4>The tracker decides to buy</h4></div>
+                </div>
+                <ol class="vtd-purchase-steps" aria-label="Simulated checkout" data-vtd-auto-only hidden>
+                  <li class="vtd-purchase-cart">
+                    <span class="vtd-thread-thumb vtd-purchase-thumb" aria-hidden="true"></span>
+                    <div><strong>Item added to cart</strong><small data-vtd-cart-item></small></div>
+                    <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  </li>
+                  <li class="vtd-purchase-send">
+                    <span class="vtd-purchase-step-icon"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span>
+                    <strong>Order submitted</strong>
+                    <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                  </li>
+                </ol>
+                <div class="vtd-purchase-outcome">
+                  <p class="vtd-receipt-label"><svg width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8zM9 10V6a3 3 0 1 1 6 0v4" /></svg> Simulated outcome</p>
+                  <h4 data-vtd-order-title></h4>
+                  <p data-vtd-order-note></p>
+                  <div class="vtd-receipt-total"><span data-vtd-order-item></span><strong data-vtd-order-total></strong></div>
+                </div>
+                <p class="vtd-buy-ending">Next is a separate example, selling an item you already own.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="vtd-flight-photo" data-vtd-flight-photo aria-hidden="true" hidden><span class="vtd-picture vtd-picture--pack" data-vtd-picture="pack"><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14M9 16h6" /></svg></span><span class="vtd-picture vtd-picture--audio" data-vtd-picture="audio" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="4" y="12" width="4" height="7" rx="2" /><rect x="16" y="12" width="4" height="7" rx="2" /></svg></span><span class="vtd-picture vtd-picture--shoe" data-vtd-picture="shoe" hidden><svg width="72" height="72" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6c0 1.7 1.3 3 3 3h12a2 2 0 0 0 0-4h-3l-5-6-4 3-3-2zM4 16h15" /></svg></span></div>
+      </div>
+      <div class="vtd-screenreader" role="status" data-vtd-announcement></div>
+      <details class="vtd-method">
+        <summary><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h6" /></svg> How the comparison works</summary>
+        <div class="vtd-method-copy">
+          <div><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" /></svg><h4>Standardised data</h4><p>The project prepares item data and builds a market profile from comparable references.</p></div>
+          <div><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M4 7h16M6 7l-4 8h8zM18 7l-4 8h8z" /></svg><h4>Demo rules</h4><p>The demo uses asking prices including delivery. To be flagged as worth a closer look, a listing needs at least 3 comparables and a total price at least 12% below their median.</p></div>
+          <div><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h6" /></svg><h4>Explainable assessment</h4><p>The project integrates rule-based scoring and the OpenAI Responses API with a structured output schema. This demo uses fictional data and runs entirely in the browser.</p></div>
+        </div>
+      </details>
+      <p class="vtd-note">The photos, listings and purchase are simulated.</p>
+    </section>
+      </div>
+      <div id="vtd-flow-sell" data-vtd-flow-panel="sell" hidden>
+    <section class="vts" data-vts aria-label="Simulated selling demo">
+      <header class="vtd-head">
+        <div class="vtd-heading">
+          <span class="vtd-logo"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6 1.5-2h5L16 6h4v14H4V6z" /><circle cx="12" cy="13" r="3" /></svg></span>
+          <div>
+            <h3>Sell with AI</h3>
+            <p>You take the photos. AI drafts and publishes the listing, then negotiates within the limits you’ve authorized.</p>
+          </div>
+        </div>
+        <span class="vts-simulation">Simulation</span>
+      </header>
+
+      <div class="vts-chapters" role="group" aria-label="Choose a step in the sale">
+        <button type="button" data-vts-stage="photos" aria-pressed="true"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6 1.5-2h5L16 6h4v14H4V6z" /><circle cx="12" cy="13" r="3" /></svg></span><strong>Take photos</strong></button><button type="button" data-vts-stage="draft" aria-pressed="false"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg></span><strong>AI draft</strong></button><button type="button" data-vts-stage="market" aria-pressed="false"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 6-7" /></svg></span><strong>Price radar</strong></button><button type="button" data-vts-stage="publish" aria-pressed="false"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5" /></svg></span><strong>Publish</strong></button><button type="button" data-vts-stage="negotiate" aria-pressed="false"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8m-8 3h5" /></svg></span><strong>Negotiate</strong></button><button type="button" data-vts-stage="sold" aria-pressed="false"><span aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg></span><strong>Sold</strong></button>
+      </div>
+
+      <div class="vts-workspace" data-vts-workspace>
+        <div class="vts-scene-deck" data-vts-scene-deck>
+          <section class="vts-scene" data-vts-scene="photos">
+            <h4>Take three photos</h4>
+            <p>Photograph a jacket you already own, from the front, from the back and in close-up.</p>
+            <div class="vts-phone" aria-hidden="true">
+              <span class="vts-photo" data-vts-view="front" data-vts-camera></span>
+              <div class="vts-shutter" data-vts-shutter></div>
+            </div>
+            <div class="vts-photos"><span class="vts-photo" data-vts-view="front" data-vts-source="front" data-vts-at="1700" role="img" aria-label="Front photo"></span><span class="vts-photo" data-vts-view="back" data-vts-source="back" data-vts-at="3200" role="img" aria-label="Back photo"></span><span class="vts-photo" data-vts-view="detail" data-vts-source="detail" data-vts-at="4700" role="img" aria-label="Close-up photo"></span></div>
+          </section>
+
+          <section class="vts-scene" data-vts-scene="draft" hidden>
+            <h4>AI drafts the listing</h4>
+            <p>It reads the photos and identifies visible details.</p>
+            <div class="vts-step-box vts-reading">
+              <span class="vts-kicker"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z" /></svg> Details identified</span>
+              <ul>
+                <li data-vts-at="8240">Blue denim</li>
+                <li data-vts-at="9000">Buttons and chest pockets</li>
+              </ul>
+            </div>
+            <p class="vts-step-box" data-vts-at="14800"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg> Title and description ready</p>
+          </section>
+
+          <section class="vts-scene" data-vts-scene="market" hidden>
+            <h4>Find a market price</h4>
+            <p>The radar finds similar jackets and compares item prices before shipping.</p>
+            <div class="vts-market">
+              <div class="vts-radar" data-vts-radar aria-hidden="true">
+                <span class="vts-radar-sweep"></span>
+              </div>
+              <ul class="vts-price-peers" aria-label="Prices from five similar listings"><li class="vts-price-peer" data-vts-at="19600">€42</li><li class="vts-price-peer" data-vts-at="20700">€46</li><li class="vts-price-peer" data-vts-at="21700">€49</li><li class="vts-price-peer" data-vts-at="22900">€52</li><li class="vts-price-peer" data-vts-at="24100">€55</li></ul>
+            </div>
+            <div class="vts-market-pick" data-vts-price-source data-vts-at="24900">
+              <span>Suggested price · median</span>
+              <strong>€49</strong>
+            </div>
+          </section>
+
+          <section class="vts-scene" data-vts-scene="publish" hidden>
+            <h4>The Tracker publishes the listing</h4>
+            <p>Photos, description and price are all in the same listing.</p>
+            <div class="vts-step-box" data-vts-at="29600">
+              <strong>Automatic publishing</strong>
+              <span>Already authorized</span>
+            </div>
+            <div class="vts-step-box" data-vts-at="31700">
+              <strong>Submitting the listing</strong>
+              <span>The Tracker uses the price suggested by the radar.</span>
+            </div>
+            <div class="vts-publish-card" data-vts-at="34400">
+              <span class="vts-photo" data-vts-view="front" data-vts-publish-photo aria-hidden="true"></span>
+              <div><p>Simulated publishing</p><strong>Blue denim jacket</strong></div>
+              <b>€49</b>
+            </div>
+          </section>
+
+          <section class="vts-scene" data-vts-scene="negotiate" hidden>
+            <h4>AI negotiates within your rules</h4>
+            <div class="vts-step-box" data-vts-at="38000">
+              <span>Authorized minimum</span>
+              <strong>€43</strong>
+            </div>
+            <div class="vts-bubble vts-bubble--buyer" data-vts-at="40200">
+              <span>Buyer</span><strong>I offer €38.</strong>
+            </div>
+            <p class="vts-step-box" data-vts-at="42500">€38 is below the minimum. The Tracker makes a counteroffer.</p>
+            <div class="vts-bubble vts-bubble--tracker" data-vts-at="45400">
+              <span>Vinted Tracker</span><strong>I can do €46.</strong>
+            </div>
+            <div class="vts-bubble vts-bubble--buyer" data-vts-at="49300">
+              <span>Buyer</span><strong>I accept €46.</strong>
+            </div>
+          </section>
+
+          <section class="vts-scene" data-vts-scene="sold" hidden>
+            <h4>Sale completed</h4>
+            <div class="vts-step-box" data-vts-at="52900">
+              <strong>€46</strong>
+              <span>Final sale price</span>
+            </div>
+            <p data-vts-at="52900">The buyer accepted the counteroffer. The price meets the authorized minimum.</p>
+          </section>
+        </div>
+
+        <article class="vts-listing" data-vts-listing aria-label="Sale listing">
+          <div class="vts-listing-photos"><span class="vts-photo" data-vts-view="front" data-vts-destination="front" data-vts-at="6680" role="img" aria-label="Front photo"></span><span class="vts-photo" data-vts-view="back" data-vts-destination="back" data-vts-at="7210" role="img" aria-label="Back photo"></span><span class="vts-photo" data-vts-view="detail" data-vts-destination="detail" data-vts-at="7740" role="img" aria-label="Close-up photo"></span></div>
+          <h4 data-vts-title data-vts-at="9900">Blue denim jacket</h4>
+          <p data-vts-description data-vts-at="11800">Blue denim jacket with a button front and chest pockets.</p>
+          <strong data-vts-price-destination data-vts-at="27180">€49</strong>
+          <div class="vts-listing-states">
+            <span class="vts-listing-status" data-vts-status="draft" data-vts-at="14800">Draft</span>
+            <span class="vts-listing-status" data-vts-status="live" data-vts-at="34400">Published</span>
+            <span class="vts-listing-status" data-vts-status="sold" data-vts-at="52900">Sold · €46</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    </div>
+      </div>
+    </div>
+    </section>
+    <section class="lab-inspector" id="inspector" aria-labelledby="inspector-title">
+      <div class="lab-inspector-head">
+        <h2 id="inspector-title">Test the purchase rule</h2>
+        <p>The inspector uses the asking price, shipping and comparable listing prices from each replay scenario. It reports market evidence, budget fit and automatic purchase authorisation as distinct checks.</p>
+      </div>
+      <div data-inspector></div>
+      <noscript><p>Enable JavaScript to run the replay and the inspector.</p></noscript>
+      <p class="lab-boundary">Listings, comparisons and both transaction paths are simulated. The selling scenario starts with an item the seller already owns.</p>
+    </section>
+  </main>
+  <footer class="lab-footer"><a href="../">All technical replays</a><a href="https://insightfully.it/en/projects/#vintedtracker">Public case ↗</a></footer>
+</body>
+</html>
