@@ -306,37 +306,6 @@
   color: var(--portfolio-surface);
 }
 
-.pipeline-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(.38rem, 1.3vw, .95rem);
-  background: repeating-linear-gradient(90deg, #c0d0bc62 0 1px, transparent 1px 24px), #e5eee1;
-  color: var(--portfolio-green);
-}
-
-.pipeline-media div {
-  padding: .6rem .58rem;
-  border: 1px solid #b8cdb5;
-  border-radius: .55rem;
-  background: var(--portfolio-surface);
-  text-align: center;
-}
-
-.pipeline-media strong,
-.pipeline-media span { display: block; }
-
-.pipeline-media strong {
-  font: 700 clamp(.86rem, 1.65vw, 1.25rem)/1.2 var(--portfolio-mono);
-  white-space: nowrap;
-}
-
-.pipeline-media span {
-  margin-top: .22rem;
-  color: var(--portfolio-muted);
-  font-size: .67rem;
-}
-
 .case-media {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -369,26 +338,6 @@
   font: 500 .75rem/1.2 var(--portfolio-font);
 }
 
-.metric-preview {
-  --metric-bg: #1a3642;
-  --metric-ink: #e9f4f8;
-  --metric-accent: #b6dcf0;
-  display: grid;
-  align-content: center;
-  gap: .32rem;
-  padding: .95rem clamp(.8rem, 2.4vw, 1.25rem);
-  color: var(--metric-ink);
-  background: radial-gradient(65% 85% at 85% 12%, #ffffff15, transparent), var(--metric-bg);
-}
-.metric-preview span, .metric-preview small { font-size: clamp(.69rem, 1vw, .81rem); line-height: 1.25; }
-.metric-preview span { color: var(--metric-accent); font-weight: 760; }
-.metric-preview strong { font-size: clamp(1.42rem, 3.2vw, 2.18rem); line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; }
-.metric-preview b { color: var(--metric-accent); }
-.metric-preview--report { --metric-bg: #432336; --metric-accent: #ffd2e0; }
-.metric-preview--scopone { --metric-bg: #322642; --metric-accent: #e4caf8; }
-.metric-preview--search { --metric-bg: #3b2943; --metric-accent: #e9c2ed; }
-.metric-preview--market { --metric-bg: #243941; --metric-accent: #a9e3cb; }
-.metric-preview--data { --metric-bg: #253e34; --metric-accent: #b9ead1; }
 .projects { margin-block-end: 2.5rem; }
 
 .home-footer,
